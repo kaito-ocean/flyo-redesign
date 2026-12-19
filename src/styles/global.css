@@ -38,6 +38,7 @@
   /* reusable textures (generated, tiny, cached by the browser) */
   --tx-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --tx-noise-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tx-stamp-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.7 1.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23m)'/%3E%3C/svg%3E");
   --tx-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   --tx-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07 .16' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.28 .15'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E");
   --tx-blotch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='b' x='-50%' y='-50%' width='200%' height='200%'%3E%3CfeGaussianBlur stdDeviation='34'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%233a2c20'%3E%3Cellipse cx='150' cy='140' rx='70' ry='46' fill-opacity='.10'/%3E%3Cellipse cx='370' cy='210' rx='60' ry='80' fill-opacity='.07'/%3E%3Cellipse cx='220' cy='380' rx='90' ry='50' fill-opacity='.09'/%3E%3Cellipse cx='400' cy='410' rx='40' ry='36' fill-opacity='.08'/%3E%3Cellipse cx='120' cy='330' rx='34' ry='40' fill-opacity='.06'/%3E%3C/g%3E%3C/svg%3E");
@@ -569,16 +570,16 @@ kbd {
 @media (max-width: 700px) { .vcard--backed { padding: 16px 16px 20px; } }
 
 /* ----------------------------------------------------------- reveal */
-html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); }
-html.js [data-reveal].is-in { opacity: 1; transform: none; }
-html.js [data-reveal-group] > * { opacity: 0; transform: translateY(22px) rotate(var(--enter-r, 0deg)); }
-html.js [data-reveal-group].is-in > * {
+/* Scroll motion is used once, on purpose: pinned prints drop onto the Edits board.
+   Everything else is simply on the page, like print. */
+html.js [data-reveal-group='pin'] > * { opacity: 0; transform: translateY(-14px) rotate(var(--enter-r, 0deg)); }
+html.js [data-reveal-group='pin'].is-in > * {
   opacity: 1;
   transform: none;
   transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-spring);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
-html.js [data-reveal-group].is-done > * { transition-delay: 0ms; }
+html.js [data-reveal-group='pin'].is-done > * { transition-delay: 0ms; }
 
 /* ----------------------------------------------------------- console toys */
 html.cs-crosshair, html.cs-crosshair * {
@@ -604,5 +605,5 @@ html.zero-g main :is(.vcard, .sticker, .float-me) { animation: zero-g 6s ease-in
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  html.js [data-reveal], html.js [data-reveal-group] > * { opacity: 1; transform: none; }
+  html.js [data-reveal-group] > * { opacity: 1; transform: none; }
 }

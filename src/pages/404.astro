@@ -14,7 +14,7 @@ const blocks = (['ru', 'en'] as const).map((l) => ({ l, s: STRINGS[l] }));
       {blocks.map(({ l, s }) => (
         <RetroWindow title="error.exe" bar="pink" class="nf__win" data-404-lang={l} lang={l}>
           <div class="nf__body">
-            <Pixel name="cat" scale={4} />
+            <Pixel name="c4" scale={4} />
             <div>
               <p class="pixel nf__label">{s['404.code']}</p>
               <h1 class="display nf__title">{s['404.title']}</h1>

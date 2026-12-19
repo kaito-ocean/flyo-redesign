@@ -1,5 +1,7 @@
 ---
 // Irregular paper container. Variants: light | grey | dark | purple | news
+// Torn edges show the paper's white fibrous core peeking out unevenly behind the printed
+// surface, the way real paper tears. Edges you don't list stay as clean scissor cuts.
 import { torn } from '../../lib/torn.js';
 interface Props {
   variant?: 'light' | 'grey' | 'dark' | 'purple' | 'news';
@@ -17,13 +19,21 @@ interface Props {
 const { variant = 'light', seed = 'paper', depth = 10, edges = 'trbl', rotate = 0, lift = true, as: Tag = 'div', class: cls = '', innerClass = '', style = '', ...rest } = Astro.props;
 const v = { light: '', grey: 'paper--grey', dark: 'paper--dark', purple: 'paper--purple', news: 'paper--news' }[variant];
 const clip = torn(seed, { depth, edges });
+const fiber = edges ? torn(`${seed}~fiber`, { depth: depth * 0.9, edges }) : null;
 ---
 <Tag class:list={['torn', lift && 'lift', cls]} style={`--rot:${rotate}deg;${style}`} {...rest}>
+  {fiber && <div class="torn__fiber" style={`clip-path:${fiber}`} aria-hidden="true"></div>}
   <div class:list={['torn__sheet paper', v, innerClass]} style={`clip-path:${clip}`}>
     <slot />
   </div>
 </Tag>
 <style>
   .torn { position: relative; transform: rotate(var(--rot)); }
-  .torn__sheet { height: 100%; }
+  .torn__sheet { position: relative; height: 100%; }
+  .torn__fiber {
+    position: absolute;
+    inset: -1px;
+    background: #fbfaf7;
+    filter: blur(0.35px);
+  }
 </style>

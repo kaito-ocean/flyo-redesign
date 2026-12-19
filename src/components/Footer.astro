@@ -22,9 +22,6 @@ const year = new Date().getFullYear();
         <img class="ft__photo" src={bannerImg} alt="" width="1280" height="720" loading="lazy" decoding="async" />
         <div class="ft__globe"></div>
         <Logo lang={lang} size="banner" link={false} class="ft__logo" />
-        <Scribble name="star-outline" class="ft__star" />
-        <Scribble name="sparkle" class="ft__spark" />
-        <p class="ft__tuned hand">{t('deco.stayTuned')} <Scribble name="smiley" class="ft__smile" /></p>
       </div>
     </div>
   </div>
@@ -36,7 +33,7 @@ const year = new Date().getFullYear();
     </div>
     <ul class="ft__socials">
       {socials.map((s, i) => (
-        <li style={`--r:${[-6, 4, -3, 5, -5, 3, -4, 6][i % 8]}deg`}>
+        <li style={`--r:${[0, 0, -4, 0, 0, 0, 5, 0][i % 8]}deg`}>
           <a class="sticker" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} ${t('newtab')}`} title={s.label}>
             <Icon name={s.platform} size={20} />
           </a>
@@ -48,11 +45,7 @@ const year = new Date().getFullYear();
         <span aria-current="true">{lang.toUpperCase()}</span>
         <a href={path(other, slug)} data-lang-switch={other} lang={other} aria-label={t('nav.switch')}>{other.toUpperCase()}</a>
       </div>
-      <div class="ft__px" aria-hidden="true">
-        <Pixel name="heart" scale={3} />
-        <Pixel name="floppy" scale={3} />
-        <Pixel name="cursor" scale={2} />
-      </div>
+      <div class="ft__px" aria-hidden="true"><Pixel name="awp" scale={3} /></div>
     </div>
   </div>
   <div class="ft__edge" aria-hidden="true"></div>

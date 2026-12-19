@@ -3,8 +3,8 @@ import VideoCard from '../VideoCard.astro';
 import Icon from '../Icon.astro';
 import TornPaper from '../deco/TornPaper.astro';
 import Scribble from '../deco/Scribble.astro';
+import Heading from '../deco/Heading.astro';
 import Pixel from '../deco/Pixel.astro';
-import RetroWindow from '../deco/RetroWindow.astro';
 import { torn } from '../../lib/torn.js';
 import { site, card } from '../../lib/catalog.js';
 import { compact, plural } from '../../lib/format.js';
@@ -26,8 +26,7 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
 ---
 <div class="po wrap">
   <header class="po__head">
-    <h1 class="page-title display">{t('portfolio.title')}<Scribble name="chevrons" class="chev" /></h1>
-    <p class="po__sub hand">{t('deco.contactSheet')} · {items.length}</p>
+    <Heading as="h1" kind="stamp" size="page" text={t('portfolio.title')} />
   </header>
 
   <!-- featured project -->
@@ -68,15 +67,11 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
       </div>
       <a class="link-hand fe__yt" href={feat.url} target="_blank" rel="noopener noreferrer" title={t('hero.youtube')}>{t('hero.youtube')}<Icon name="arrow-ne" size={14} /><span class="sr-only">{t('newtab')}</span></a>
     </TornPaper>
-    <div class="fe__note" aria-hidden="true">
-      <span class="hand">{t('portfolio.featured')}!</span>
-      <Scribble name="arrow" class="fe__arrow" />
-    </div>
   </section>
 
   <div class="pw" data-portfolio>
     <div class="pw__top">
-      <h2 class="display section-title">{t('portfolio.title')}<Scribble name="chevrons" class="chev" /></h2>
+      <Heading kind="plain" text={t('portfolio.title')} />
       <a class="btn btn--pink" href={site.contact} target="_blank" rel="noopener noreferrer">{t('portfolio.touch')}<Icon name="arrow-ne" size={16} /><span class="sr-only">{t('newtab')}</span></a>
     </div>
 
@@ -84,7 +79,7 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
       <h2 id="clients-title" class="cl__title pixel">{t('workedWith')}</h2>
       <ul class="cl__list" data-reveal-group="up">
         {P.clients.map((c, i) => (
-          <li style={`--r:${[-3, 2, -1.5][i % 3]}deg`}>
+          <li style={`--r:${[0, 2.5, 0][i % 3]}deg`}>
             <a class="sticker cl__card" href={c.url} target="_blank" rel="noopener noreferrer">
               {c.avatar && <img class="avatar cl__av" src={c.avatar} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" data-initial={c.name[0]} />}
               <span>
@@ -99,7 +94,6 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
     </section>
 
     <div class="pw__filter">
-      <span class="pw__hint hand" aria-hidden="true">{t('portfolio.creator')} <Scribble name="arrow-short" class="pw__harrow" /></span>
       <label class="os-select">
         <span>{t('portfolio.creator')}</span>
         <select data-author-select>
@@ -113,16 +107,16 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
       {items.map((c, i) => (
         <div class={`pw__item pw__item--${i}`} data-item data-roles="" data-author={c.channelId}>
           <span class="pw__no pixel" aria-hidden="true">#{String(i + 1).padStart(2, '0')}</span>
-          <VideoCard c={c} lang={lang} heading="h2" tilt={[-1, 1.2, -0.6, 0.9, -1.3, 0.5][i % 6]} tornEdges={i % 2 === 1} sizes="(min-width: 1100px) 420px, (min-width: 700px) 45vw, 92vw" />
+          <VideoCard c={c} lang={lang} heading="h2" tornEdges={i % 2 === 1} sizes="(min-width: 1100px) 420px, (min-width: 700px) 45vw, 92vw" />
         </div>
       ))}
     </div>
 
     <div class="pw__empty" data-empty hidden>
-      <RetroWindow title="error.exe" bar="pink" class="pw__err">
-        <div class="pw__errbody"><Pixel name="cat" scale={4} /><p class="display">{t('portfolio.empty')}</p></div>
+      <TornPaper seed="pw-empty" depth={8} edges="b" rotate={1.5} class="pw__err" innerClass="pw__err-in">
+        <div class="pw__errbody"><Pixel name="c4" scale={4} /><p class="display">{t('portfolio.empty')}</p></div>
         <button type="button" class="btn btn--sm" data-reset><Icon name="reset" size={14} />{t('reset')}</button>
-      </RetroWindow>
+      </TornPaper>
     </div>
   </div>
 </div>
@@ -201,11 +195,10 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
 
   .pw__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 36px; }
   .pw__item { position: relative; }
-  .pw__item:nth-child(3n + 2) { translate: 0 26px; }
-  .pw__item:nth-child(3n) { translate: 0 -8px; }
   .pw__no { position: absolute; right: -6px; top: -18px; z-index: 5; padding: 6px 7px 5px; background: var(--white); color: var(--ink); font-size: 8px; transform: rotate(5deg); box-shadow: 2px 2px 0 var(--pink); }
   .pw__empty { display: grid; place-items: center; padding: 40px 0; }
   .pw__err { width: min(100%, 460px); }
+  .pw__err :global(.pw__err-in) { padding: 24px 24px 30px; }
   .pw__errbody { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
   .pw__errbody .display { font-size: 28px; }
 
@@ -214,8 +207,6 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
     .fe__info { margin: -40px 5% 0 10%; }
     .fe__note { display: none; }
     .pw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pw__item:nth-child(n) { translate: none; }
-    .pw__item:nth-child(even) { translate: 0 18px; }
   }
   @media (max-width: 700px) {
     .fe__info { margin: -24px 0 0; }
@@ -226,6 +217,5 @@ const featSrcset = `${asset('media/maxresdefault_ZEDKwa.webp')} 640w, ${asset('m
     .pw__filter .os-select select { width: 100%; min-width: 0; }
     .pw__hint { display: none; }
     .pw__grid { grid-template-columns: 1fr; gap: 40px; }
-    .pw__item:nth-child(even) { translate: none; }
   }
 </style>

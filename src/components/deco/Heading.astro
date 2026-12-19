@@ -1,0 +1,137 @@
+---
+// Section/page headings with different hand-made treatments, so not every heading is the
+// same template:
+//   plain    - big condensed italic, nothing else
+//   chevron  - with pink » marks (use sparingly)
+//   ransom   - letters cut from different magazines and glued on
+//   stamp    - pink rubber stamp, uneven ink
+//   dymo     - embossed label-maker tape
+// Text stays a real heading; decorative letter pieces are hidden from screen readers.
+import Scribble from './Scribble.astro';
+import { seeded } from '../../lib/torn.js';
+
+interface Props {
+  as?: 'h1' | 'h2' | 'h3';
+  kind?: 'plain' | 'chevron' | 'ransom' | 'stamp' | 'dymo';
+  size?: 'page' | 'section';
+  id?: string;
+  class?: string;
+  text: string;
+  [k: string]: any;
+}
+const { as: Tag = 'h2', kind = 'plain', size = 'section', id, class: cls = '', text, ...rest } = Astro.props;
+
+// ransom letters: each glyph gets its own scrap of paper, typeface, colour and angle
+const looks = [
+  { bg: '#f5f3f1', fg: '#080808', f: 'display' },
+  { bg: '#080808', fg: '#f5f3f1', f: 'serif' },
+  { bg: '#f044a1', fg: '#080808', f: 'display' },
+  { bg: '#c5c0bd', fg: '#080808', f: 'mono' },
+  { bg: '#ffffff', fg: '#f044a1', f: 'serif' },
+  { bg: '#191919', fg: '#c5c0bd', f: 'sans' },
+  { bg: '#e8e5e2', fg: '#9566db', f: 'display' },
+];
+const r = seeded(text);
+const letters = kind === 'ransom'
+  ? [...text].map((ch) => {
+      if (ch === ' ') return { space: true };
+      const l = looks[Math.floor(r() * looks.length)];
+      return { ch, ...l, rot: (r() - 0.5) * 12, y: (r() - 0.5) * 8, scale: 0.86 + r() * 0.3, pad: 2 + Math.round(r() * 5) };
+    })
+  : [];
+---
+<Tag id={id} class:list={['hd', `hd--${kind}`, `hd--${size}`, cls]} {...rest}>
+  {kind === 'ransom' ? (
+    <>
+      <span class="sr-only">{text}</span>
+      <span class="hd__ransom" aria-hidden="true">
+        {letters.map((l) =>
+          l.space ? <span class="hd__gap"></span> : (
+            <span
+              class={`hd__cut hd__cut--${l.f}`}
+              style={`--bg:${l.bg};--fg:${l.fg};--rot:${l.rot.toFixed(1)}deg;--y:${l.y.toFixed(1)}px;--sc:${l.scale.toFixed(2)};--pad:${l.pad}px`}
+            >{l.ch}</span>
+          )
+        )}
+      </span>
+    </>
+  ) : kind === 'dymo' ? (
+    <span class="hd__dymo">{text}</span>
+  ) : kind === 'stamp' ? (
+    <span class="hd__stamp">{text}</span>
+  ) : (
+    <>
+      {text}
+      {kind === 'chevron' && <Scribble name="chevrons" class="chev" />}
+    </>
+  )}
+</Tag>
+
+<style>
+  .hd {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .hd--section { font-size: clamp(38px, 4.6vw, 56px); }
+  .hd--page { font-size: clamp(56px, 8.4vw, 100px); }
+  .hd--plain, .hd--chevron { display: inline-flex; align-items: center; gap: 0.22em; text-shadow: 3px 3px 0 var(--ink); }
+  .hd--page.hd--plain { text-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg); transform-origin: left bottom; }
+  .chev { width: 0.6em; color: var(--pink); flex: none; }
+
+  /* ransom note */
+  .hd__ransom { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.05em; }
+  .hd__gap { width: 0.32em; }
+  .hd__cut {
+    display: inline-block;
+    padding: var(--pad) calc(var(--pad) + 2px);
+    background: var(--bg);
+    color: var(--fg);
+    transform: translateY(var(--y)) rotate(var(--rot)) scale(var(--sc));
+    box-shadow: 1px 2px 0 rgb(0 0 0 / 0.55);
+    line-height: 0.95;
+    font-style: normal;
+  }
+  .hd__cut--display { font-family: var(--f-display); font-style: italic; font-weight: 800; }
+  .hd__cut--serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; text-transform: none; }
+  .hd__cut--mono { font-family: var(--f-mono); font-weight: 800; font-size: 0.82em; }
+  .hd__cut--sans { font-family: var(--f-body); font-weight: 900; font-size: 0.86em; }
+
+  /* rubber stamp */
+  .hd__stamp {
+    display: inline-block;
+    padding: 0.1em 0.3em 0.06em;
+    color: var(--pink);
+    border: 0.07em solid currentColor;
+    outline: 0.025em solid currentColor;
+    outline-offset: 0.06em;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    transform: rotate(-3.5deg);
+    -webkit-mask-image: var(--tx-stamp-mask);
+    mask-image: var(--tx-stamp-mask);
+    -webkit-mask-size: 220px 220px;
+    mask-size: 220px 220px;
+  }
+
+  /* label-maker tape */
+  .hd__dymo {
+    display: inline-block;
+    padding: 0.14em 0.5em 0.1em;
+    background: linear-gradient(180deg, #a87ce6, #7d4fc4 55%, #8a5ed1);
+    color: #faf8f4;
+    font-family: var(--f-mono);
+    font-style: normal;
+    font-weight: 800;
+    font-size: 0.5em;
+    letter-spacing: 0.16em;
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.9), 0 1px 0 rgb(255 255 255 / 0.25);
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.3);
+    clip-path: polygon(0 6%, 1.2% 0, 98.8% 0, 100% 6%, 100% 94%, 98.8% 100%, 1.2% 100%, 0 94%);
+    transform: rotate(-1.2deg);
+  }
+  .hd--page .hd__dymo { font-size: 0.56em; }
+</style>

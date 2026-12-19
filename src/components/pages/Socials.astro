@@ -2,6 +2,7 @@
 // A 2004 desktop full of custom shortcuts - one sticker per real destination, original order.
 import Icon from '../Icon.astro';
 import Scribble from '../deco/Scribble.astro';
+import Heading from '../deco/Heading.astro';
 import Pixel from '../deco/Pixel.astro';
 import RetroWindow from '../deco/RetroWindow.astro';
 import { socials } from '../../lib/socials.js';
@@ -17,13 +18,13 @@ const subs = (n: number) => {
   const k = plural(lang, n, s !== String(n));
   return lang === 'ru' ? `${s} ${{ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчика' }[k]}` : `${s} ${k === 'one' ? 'subscriber' : 'subscribers'}`;
 };
-const rot = [-4, 3, -2, 5, -5, 2, -3, 4];
+// mostly straight shortcuts, a couple knocked crooked
+const rot = [0, -1, 0, 4, 0, 0, -5, 0];
 const tint: Record<string, string> = { youtube: 'pink', telegram: 'blue', discord: 'purple', twitch: 'purple', github: 'ink', tiktok: 'ink', x: 'ink' };
 ---
 <section class="so wrap" aria-labelledby="socials-title">
   <header class="so__head">
-    <h1 id="socials-title" class="page-title display">{t('socials.title')}<Scribble name="chevrons" class="chev" /></h1>
-    <p class="so__sub hand">{t('deco.shortcuts')} <Scribble name="arrow-down" class="so__arrow" /></p>
+    <Heading as="h1" id="socials-title" kind="ransom" size="page" text={t('socials.title')} />
   </header>
 
   <RetroWindow title={'C:\\flyo\\desktop'} bar="blue" class="so__win">
@@ -55,13 +56,6 @@ const tint: Record<string, string> = { youtube: 'pink', telegram: 'blue', discor
           </li>
         ))}
       </ul>
-      <div class="so__deco" aria-hidden="true">
-        <Pixel name="cat" scale={5} class="so__cat" />
-        <Pixel name="bubble" scale={3} class="so__bubble" />
-        <span class="so__click hand">{t('deco.clickMe')}</span>
-        <Scribble name="arrow-loop" class="so__loop" />
-        <Pixel name="cursor" scale={3} class="so__cursor" />
-      </div>
     </div>
     <div class="so__status" aria-hidden="true">
       <span>{socials.length} {lang === 'ru' ? 'объектов' : 'objects'}</span>
@@ -93,8 +87,6 @@ const tint: Record<string, string> = { youtube: 'pink', telegram: 'blue', discor
     overflow: hidden;
   }
   .so__grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 4vw, 54px) clamp(20px, 3vw, 40px); }
-  .so__item:nth-child(4n + 2) { translate: 0 22px; }
-  .so__item:nth-child(4n + 3) { translate: 0 -6px; }
 
   .sc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--ink); }
   .sc__icon {
@@ -146,7 +138,6 @@ const tint: Record<string, string> = { youtube: 'pink', telegram: 'blue', discor
   @media (max-width: 1000px) { .so__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .so__item:nth-child(n) { translate: none; } }
   @media (max-width: 640px) {
     .so__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
-    .so__item:nth-child(even) { translate: 0 14px; }
     .sc__name { font-size: 19px; }
     :global(.so__bubble), .so__loop, :global(.so__cursor) { display: none; }
   }

@@ -2,6 +2,7 @@
 // Technical spec sheet from an old computer magazine. Every value is from i18n/faq data (verbatim).
 import TornPaper from '../deco/TornPaper.astro';
 import Scribble from '../deco/Scribble.astro';
+import Heading from '../deco/Heading.astro';
 import Pixel from '../deco/Pixel.astro';
 import RetroWindow from '../deco/RetroWindow.astro';
 import { software, pc, settings } from '../../data/faq.js';
@@ -15,8 +16,7 @@ const pcIcon: Record<string, string> = { cpu: 'cpu', ram: 'ram', gpu: 'gpu', mou
 ---
 <section class="fq wrap" aria-labelledby="faq-title">
   <header class="fq__head">
-    <h1 id="faq-title" class="page-title display">{t('faq.title')}<Scribble name="chevrons" class="chev" /></h1>
-    <p class="fq__sub hand">{t('deco.specSheet')} <span class="pixel">rev. {new Date().getFullYear()}</span></p>
+    <Heading as="h1" id="faq-title" kind="dymo" size="page" text={t('faq.title')} />
   </header>
 
   <div class="fq__layout">
@@ -25,7 +25,7 @@ const pcIcon: Record<string, string> = { cpu: 'cpu', ram: 'ram', gpu: 'gpu', mou
       <h2 id="faq-1" class="fq__h display"><span class="fq__n pixel">01</span>{t('faq.software')}</h2>
       <ul class="sw" data-reveal-group="up">
         {software.map((s, i) => (
-          <li class="sw__item" style={`--r:${[-2, 1.5, -1, 2][i]}deg`}>
+          <li class="sw__item" style={`--r:${[0, -0.4, 2.4, 0][i]}deg`}>
             <div class="sw__label paper">
               <span class={`sw__badge sw__badge--${badgeTone[i]}`} aria-hidden="true">{s.badge}</span>
               <div class="sw__text">
@@ -53,7 +53,6 @@ const pcIcon: Record<string, string> = { cpu: 'cpu', ram: 'ram', gpu: 'gpu', mou
             </div>
           ))}
         </dl>
-        <Scribble name="star-outline" class="hw__star" />
       </TornPaper>
     </section>
 
@@ -70,10 +69,6 @@ const pcIcon: Record<string, string> = { cpu: 'cpu', ram: 'ram', gpu: 'gpu', mou
           ))}
         </dl>
       </RetroWindow>
-      <div class="fq__px" aria-hidden="true">
-        <Pixel name="mouse" scale={6} />
-        <span class="hand">{settings.map((s) => s.value).join(' / ')}</span>
-      </div>
     </section>
   </div>
 </section>

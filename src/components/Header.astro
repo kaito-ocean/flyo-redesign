@@ -76,7 +76,7 @@ const otherHref = path(other, slug);
       <nav aria-label={t('nav.main')}>
         <ul class="mm__nav">
           {nav.map((n, i) => (
-            <li style={`--r:${[-2, 1.5, -1, 2, -1.5][i]}deg`}>
+            <li style={`--r:${[0, -1.5, 0, 0, 1][i]}deg`}>
               <a href={n.href} class="display" aria-current={page === n.key ? 'page' : undefined}>
                 <span class="pixel">0{i + 1}</span>{t(`nav.${n.key}`)}
               </a>

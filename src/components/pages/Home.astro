@@ -4,6 +4,7 @@ import Logo from '../Logo.astro';
 import Icon from '../Icon.astro';
 import TornPaper from '../deco/TornPaper.astro';
 import Scribble from '../deco/Scribble.astro';
+import Heading from '../deco/Heading.astro';
 import Pixel from '../deco/Pixel.astro';
 import RetroWindow from '../deco/RetroWindow.astro';
 import { torn } from '../../lib/torn.js';
@@ -32,7 +33,6 @@ const videosLabel = (n: number) => (lang === 'ru' ? `${n} видео` : `${n} ${
 // cover imagery: flyo's own thumbnails, printed in grayscale
 const coverMain = 'https://i.ytimg.com/vi/Gl-H6N_Ni8E/maxresdefault.jpg';
 const coverScrap = asset('media/maxresdefault_21pOTM.webp');
-const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 ---
 
 <!-- ============================================================ COVER -->
@@ -62,20 +62,17 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
     <span class="tape" style="left:46%;top:2%;transform:rotate(-8deg)"></span>
     <span class="tape" style="right:2%;bottom:20%;transform:rotate(74deg)"></span>
 
-    <div class="pxsmile sticker sticker--outlined px-layer" style="--r:8deg;--d:28"><Pixel name="smiley" scale={8} /></div>
+    <div class="pxsmile sticker sticker--outlined px-layer" style="--r:7deg;--d:28"><Pixel name="flyo405" scale={7} /></div>
 
     <!-- graffiti layer -->
     <Scribble name="star-graffiti" class="g-star px-layer" style="--d:24" />
     <Scribble name="sparkle" class="g-spark g-spark--1" />
-    <Scribble name="sparkle" class="g-spark g-spark--2" />
-    <Scribble name="cross" class="g-cross" />
-    <Scribble name="smiley" class="g-smiley" />
     <p class="g-cs2 hand">{t('deco.cs2')}</p>
     <Scribble name="underline-double" class="g-cs2-line" />
     <div class="checker checker--cover"></div>
     <div class="barcode sticker" style="--r:4deg">
       <span class="barcode__bars"></span>
-      <span class="barcode__txt pixel">flyo405 · {t('deco.issue')} 01</span>
+      <span class="barcode__txt pixel">flyo405</span>
     </div>
     <div class="pxcursor px-layer" style="--d:30"><Pixel name="cursor" scale={4} /></div>
   </div>
@@ -90,7 +87,7 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 
   <RetroWindow title={t('deco.windowTitle')} bar="blue" closable closeLabel={t('deco.closeWindow')} class="cover__win" data-win>
     <div class="cw">
-      <Pixel name="cat" scale={3} />
+      <Pixel name="c4" scale={3} />
       <p>{t('deco.windowAsk')}</p>
     </div>
     <div class="cw__btns">
@@ -101,18 +98,14 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   </RetroWindow>
   <div class="cover__rip" aria-hidden="true">
     <div class="cover__rip-paper paper paper--grey" style={`clip-path:${torn('cover-rip', { depth: 9, edges: 'tb', steps: 40 })}`}>
-      <span class="pixel">counter-strike 2</span><span class="pixel">//</span><span class="pixel">flyo405.com</span><span class="pixel">//</span><span class="pixel">{t('deco.issue')} #01</span><span class="pixel">//</span><span class="pixel">{new Date().getFullYear()}</span>
+      <span class="pixel">flyo405.com</span>
     </div>
   </div>
 </div>
 
 <!-- ============================================================ NEW VIDEO -->
 <section class="nv wrap" data-flip-root data-queue aria-labelledby="hero-title">
-  <h2 class="nv__head display section-title" data-reveal>
-    {t('hero.label')}
-    <Scribble name="chevrons" class="chev" />
-  </h2>
-  <Scribble name="star-outline" class="nv__star" />
+  <Heading kind="chevron" text={t('hero.label')} class="nv__head" />
 
   <div class="nv__grid">
     <a class="nv__thumb lift" href={hero.url} data-video-id={hero.id} aria-label={`${t('hero.watch')}: ${hero.title}`}>
@@ -156,20 +149,14 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
       <a class="nv__yt link-hand" href={hero.url} target="_blank" rel="noopener noreferrer" title={t('hero.youtube')}>
         {t('hero.youtube')}<Icon name="arrow-ne" size={14} /><span class="sr-only">{t('newtab')}</span>
       </a>
-      <Pixel name="heart" scale={3} class="nv__heart" />
     </TornPaper>
-    <div class="nv__note" aria-hidden="true">
-      <Scribble name="arrow-loop" class="nv__arrow" />
-      <span class="hand">{t('deco.watchMe')}</span>
-    </div>
   </div>
 </section>
 
 <!-- ============================================================ LATEST -->
 <section class="sec wrap" aria-labelledby="latest-title">
   <header class="sec__head" data-reveal>
-    <h2 id="latest-title" class="display section-title">{t('row.latest')}<Scribble name="chevrons" class="chev" /></h2>
-    <span class="sec__no pixel" aria-hidden="true">{t('deco.issue')} #01</span>
+    <Heading id="latest-title" kind="plain" text={t('row.latest')} />
     <a class="link-hand" href={path(lang, 'videos/')}>{t('row.seeAll')}<Icon name="arrow" size={14} /></a>
   </header>
   <div class="latest" data-queue data-reveal-group>
@@ -178,10 +165,8 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
         c={c}
         lang={lang}
         no={i + 1}
-        tilt={tilts[i % tilts.length]}
         size={i === 0 ? 'lg' : 'std'}
         class={`latest__item latest__item--${i}${i === 0 ? ' vcard--backed' : ''}${i === 3 || i === 8 ? ' vcard--taped' : ''}`}
-        note={i === 0 ? t('deco.clickMe') : undefined}
         sizes={i === 0 ? '(min-width: 1100px) 640px, 94vw' : '(min-width: 1100px) 300px, (min-width: 700px) 45vw, 92vw'}
         eager={i < 3}
       />
@@ -193,32 +178,25 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 <section class="edits wrap" aria-labelledby="edits-title">
   <TornPaper seed="edits-board" depth={18} rotate={-0.8} class="edits__board" innerClass="edits__in">
     <header class="sec__head sec__head--ink" data-reveal>
-      <h2 id="edits-title" class="display section-title">{t('row.edits')}<Scribble name="chevrons" class="chev" /></h2>
-      <span class="sec__no pixel" aria-hidden="true">{t('deco.pinned')} · {edits.length}</span>
+      <Heading id="edits-title" kind="ransom" text={t('row.edits')} />
       <a class="link-hand" href={path(lang, 'videos/?cat=edits')}>{t('row.seeAll')}<Icon name="arrow" size={14} /></a>
     </header>
-    <ul class="edits__grid" data-queue data-reveal-group>
+    <ul class="edits__grid" data-queue data-reveal-group="pin">
       {edits.map((c, i) => (
         <li class="edits__pin" style={`--enter-r:${[-6, 5, -4, 6, -5][i]}deg`}>
           <span class="tape edits__tape" style={`transform:rotate(${[-6, 4, -3, 7, -5][i]}deg)`}></span>
           <span class="edits__label label-pink">edit {String(i + 1).padStart(2, '0')}</span>
-          <VideoCard c={c} lang={lang} tilt={[-2.2, 1.6, -1.2, 2, -1.6][i]} class="on-paper" sizes="(min-width: 1100px) 260px, 45vw" />
+          <VideoCard c={c} lang={lang} tilt={[-3.4, 0.4, -0.8, 2.6, 0][i]} class="on-paper" sizes="(min-width: 1100px) 260px, 45vw" />
         </li>
       ))}
     </ul>
-    <div class="edits__deco" aria-hidden="true">
-      <Pixel name="star" scale={4} />
-      <Scribble name="zigzag" class="edits__zig" />
-      <Pixel name="pad" scale={3} />
-    </div>
   </TornPaper>
 </section>
 
 <!-- ============================================================ PORTFOLIO -->
 <section class="sec pf wrap" aria-labelledby="portfolio-title">
   <header class="sec__head" data-reveal>
-    <h2 id="portfolio-title" class="display section-title">{t('row.portfolio')}<Scribble name="chevrons" class="chev" /></h2>
-    <span class="sec__no pixel" aria-hidden="true">{t('deco.contactSheet')}</span>
+    <Heading id="portfolio-title" kind="stamp" text={t('row.portfolio')} />
     <a class="link-hand" href={path(lang, 'portfolio/')}>{t('row.allWork')}<Icon name="arrow" size={14} /></a>
   </header>
   <div class="pf__sheet" data-queue data-reveal-group>
@@ -227,24 +205,22 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
         c={c}
         lang={lang}
         no={i + 1}
-        tilt={[0.6, -1.1, 1.2, -0.7, 0.9, -1.2][i]}
         size={i === 0 ? 'lg' : 'std'}
         class={`pf__item pf__item--${i}${i === 0 ? ' vcard--backed' : ''}`}
         tornEdges={i % 2 === 1}
         sizes={i === 0 ? '(min-width: 1100px) 640px, 94vw' : '(min-width: 1100px) 300px, 45vw'}
       />
     ))}
-    <p class="pf__feat hand" aria-hidden="true">{t('portfolio.featured')}!</p>
   </div>
 </section>
 
 <!-- ============================================================ WORKED WITH -->
 <section class="ww wrap" aria-labelledby="ww-title" data-reveal>
   <TornPaper seed="ww" variant="dark" depth={10} rotate={-1} class="ww__strip" innerClass="ww__in">
-    <h2 id="ww-title" class="ww__title display">{t('workedWith')}</h2>
+    <Heading id="ww-title" kind="dymo" text={t('workedWith')} class="ww__title" />
     <ul class="ww__list">
       {site.workedWith.map((w, i) => (
-        <li style={`--r:${[-5, 3, -2][i % 3]}deg`}>
+        <li style={`--r:${[-4, 0, 1][i % 3]}deg`}>
           <a class="sticker ww__sticker" href={w.url} target="_blank" rel="noopener noreferrer">
             {w.avatar && <img class="avatar ww__av" src={w.avatar} alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial={w.name[0]} />}
             <span class="ww__name">{w.name}</span>
@@ -261,7 +237,7 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 
 <!-- ============================================================ CHANNELS -->
 <section class="ch wrap" aria-labelledby="channels-title">
-  <h2 id="channels-title" class="display section-title" data-reveal>{t('channels')}<Scribble name="chevrons" class="chev" /></h2>
+  <Heading id="channels-title" kind="plain" text={t('channels')} class="ch__title" />
   <div class="ch__grid" data-reveal-group>
     {site.channels.map((c, i) => (
       <RetroWindow title={c.handle} bar={i === 0 ? 'pink' : 'blue'} as="article" class={`chw chw--${i}`}>
@@ -285,8 +261,6 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
             <Icon name="youtube" size={16} />{t('hero.subscribe')}<span class="sr-only">{c.handle} {t('newtab')}</span>
           </a>
         </div>
-        {i === 1 && <Pixel name="bubble" scale={3} class="chw__bubble" />}
-        {i === 0 && <Pixel name="soldier" scale={3} class="chw__soldier" />}
       </RetroWindow>
     ))}
   </div>
@@ -364,7 +338,7 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   }
   .barcode__txt { font-size: 6px; color: var(--ink); text-align: center; }
   .cover__rip { position: absolute; left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1); bottom: -46px; z-index: 6; transform: rotate(-1.2deg); filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5)); pointer-events: none; }
-  .cover__rip-paper { display: flex; justify-content: space-around; align-items: center; gap: 20px; height: 38px; padding: 0 40px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .cover__rip-paper { display: flex; justify-content: flex-end; align-items: center; gap: 20px; height: 38px; padding: 0 40px; color: var(--ink); white-space: nowrap; overflow: hidden; }
   .cover__rip-paper .pixel { font-size: 8px; }
   .cover__tag {
     white-space: nowrap;
@@ -447,7 +421,6 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   /* ---------------------------------------------------------------- shared section head */
   .sec { margin-top: var(--section); }
   .sec__head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 34px; }
-  .sec__head .section-title { transform: rotate(-1.5deg); }
   .sec__no { color: var(--grey); font-size: 8px; margin-bottom: 8px; }
   .sec__head .link-hand { margin-left: auto; }
   .sec__head--ink { color: var(--ink); }
@@ -459,14 +432,12 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   .latest :global(.latest__item--0) { grid-column: span 2; grid-row: span 2; }
   .latest :global(.latest__item--5) { grid-column: span 2; }
   .latest :global(.latest__item--5 .vcard__title) { font-size: clamp(22px, 2vw, 30px); }
-  .latest :global(.latest__item:nth-child(3n + 2)) { margin-top: 14px; }
 
   /* ---------------------------------------------------------------- edits: pinned board */
   .edits { margin-top: var(--section); }
   .edits__board :global(.edits__in) { padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(28px, 3vw, 40px); }
   .edits__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 24px; }
   .edits__pin { position: relative; padding-top: 10px; }
-  .edits__pin:nth-child(even) { margin-top: 36px; }
   .edits__tape { left: 50%; top: -2px; translate: -50% 0; }
   .edits__label { position: absolute; left: -8px; top: 26px; z-index: 5; transform: rotate(-8deg); }
   .edits__grid :global(.vcard__frame) { box-shadow: 0 10px 18px rgb(0 0 0 / 0.35); background-color: #fff; }
@@ -504,7 +475,7 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   /* ---------------------------------------------------------------- worked with */
   .ww { margin-top: var(--section); }
   .ww__strip :global(.ww__in) { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 34px 40px; }
-  .ww__title { font-size: clamp(32px, 3.4vw, 46px); color: var(--white); }
+  :global(.ww__title) { font-size: clamp(40px, 4.4vw, 60px); }
   .ww__list { display: flex; flex-wrap: wrap; gap: 18px 26px; flex: 1; }
   .ww__sticker {
     display: inline-flex;
@@ -524,7 +495,7 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 
   /* ---------------------------------------------------------------- channels */
   .ch { margin-top: var(--section); }
-  .ch .section-title { margin-bottom: 34px; transform: rotate(-1.5deg); }
+  .ch :global(.ch__title) { margin-bottom: 34px; }
   .ch__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
   :global(.chw) { position: relative; }
   :global(.chw--0) { transform: rotate(-1deg); }
@@ -539,8 +510,6 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
   .chw__stat b { font-weight: 700; }
   .chw__bar { display: flex; align-items: center; gap: 14px; padding: 10px 6px 2px; border-top: 1px solid var(--os-lo); box-shadow: 0 -1px 0 var(--os-hi); }
   .chw__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #4d4848; padding: 6px 8px; background: #fff; border: 1px solid var(--ink); box-shadow: inset 1px 1px 0 var(--os-lo); }
-  :global(.chw__bubble) { position: absolute; right: -14px; top: -40px; transform: rotate(6deg); }
-  :global(.chw__soldier) { position: absolute; left: -22px; bottom: -30px; transform: rotate(-4deg); filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.5)); }
 
   /* ================================================================ tablet */
   @media (max-width: 1100px) {
@@ -585,12 +554,10 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
 
     .latest { grid-template-columns: 1fr 1fr; gap: 30px 14px; }
     .latest :global(.latest__item--0) { grid-column: 1 / -1; grid-row: auto; }
-    .latest :global(.latest__item:nth-child(3n + 2)) { margin-top: 0; }
     .latest :global(.vcard__title) { font-size: 16px; }
     .latest :global(.vcard__meta) { font-size: 12px; }
 
     .edits__grid { grid-template-columns: 1fr 1fr; gap: 30px 16px; }
-    .edits__pin:nth-child(even) { margin-top: 20px; }
     .pf__sheet { grid-template-columns: 1fr 1fr; padding: 26px 14px 20px; gap: 26px 14px; }
     .pf__sheet :global(.pf__item--0) { grid-column: 1 / -1; grid-row: auto; }
     .pf__feat { display: none; }
@@ -598,7 +565,5 @@ const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
     .ww__order { margin-left: 0; }
     .chw__body { gap: 14px; }
     .chw__av :global(.avatar) { width: 64px; height: 64px; }
-    :global(.chw__soldier) { display: none; }
-    :global(.chw__bubble) { right: 6px; top: -34px; }
   }
 </style>

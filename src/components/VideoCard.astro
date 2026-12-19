@@ -2,7 +2,7 @@
 // One video, printed on paper. The <a> keeps the original contract: href = YouTube watch URL,
 // data-video-id = opens the in-site player (falls back to YouTube without JS / with modifier keys).
 import Icon from './Icon.astro';
-import { torn } from '../lib/torn.js';
+import { torn, hash01 } from '../lib/torn.js';
 import { t as tr } from '../i18n/strings.js';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
   lang: 'ru' | 'en';
   heading?: 'h2' | 'h3';
   no?: number | string; // printed issue number on the strip
-  tilt?: number;
+  tilt?: number; // omit: stable per-video tilt, mostly straight, a few crooked
   note?: string; // pink handwritten note on hover
   eager?: boolean;
   sizes?: string;
@@ -20,8 +20,10 @@ interface Props {
   class?: string;
   style?: string;
 }
-const { c, lang, heading = 'h3', no, tilt = 0, note, eager = false, sizes = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw', size = 'std', showAuthor = c.portfolio, tornEdges = false, class: cls = '', style = '' } = Astro.props;
+const { c, lang, heading = 'h3', no, tilt: tiltProp, note, eager = false, sizes = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw', size = 'std', showAuthor = c.portfolio, tornEdges = false, class: cls = '', style = '' } = Astro.props;
 const t = tr(lang);
+const h = hash01(c.id);
+const tilt = tiltProp ?? (h < 0.8 ? 0 : (h < 0.9 ? -1 : 1) * (1.6 + hash01(c.id + 'r') * 2.2));
 const H = heading;
 const clip = tornEdges ? torn(c.id, { depth: 6, edges: 'b', steps: 22 }) : null;
 ---

@@ -86,3 +86,17 @@ Check usage rights for any official Valve renders before adding them.
 - Video titles and channel names keep their original casing. Only section headings are set uppercase.
 - Decorative handwritten notes ("works by flyo", "stay tuned…") are in `deco.*` keys in `src/i18n/strings.js`, in both languages. They make no factual claims about flyo.
 - Please review the copy and visuals before publishing.
+
+## 6. Hand-made pass
+
+A second pass to remove signs of "generated" design:
+
+- **Less decoration, concentrated on the cover.** Stickers, scribbles and pixel sprites were cut by about 40% elsewhere. Generic notes ("watch this one!", "click!", "stay tuned…", "issue #01", "spec sheet") are gone.
+- **Irregular tilts.** Each print gets a stable tilt from its video id: about 80% sit straight and about 20% are knocked 1.6–3.8° crooked. No repeating patterns or periodic grid offsets.
+- **Natural tears.** `lib/torn.js` uses a random walk with occasional deep bites and uneven spacing. `TornPaper` shows the paper's white fibre core along torn edges.
+- **Varied headings** (`components/deco/Heading.astro`): plain, chevron (used once), ransom-note letters, rubber stamp, and label-maker tape.
+- **Fewer repeated gags.** `.exe` windows remain only on the cover, the Socials desktop and the 404 page. Empty states are paper notes.
+- **Personal pixel art.** A hand-drawn @flyo405 avatar replaces the stock smiley. The cover window shows a C4 and the footer an AWP.
+- **Calm motion.** The only scroll animation left is the Edits prints dropping onto their board.
+
+Still to do with real material: hand-drawn marker scans, real handwriting, real paper and tape photos, and copy in flyo's own voice.

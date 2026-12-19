@@ -10,7 +10,7 @@ const t = tr(lang);
   <div class="sr__panel win" data-search-panel>
     <div class="win__bar win__bar--pink">
       <Icon name="search" size={12} />
-      <span class="win__title">find.exe - {t('search.label')}</span>
+      <span class="win__title">{t('search.label')}</span>
       <button type="button" class="win__ctl" data-search-close aria-label={t('search.close')}>
         <svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg>
       </button>
@@ -34,7 +34,7 @@ const t = tr(lang);
       <p class="sr__heading pixel" data-search-heading hidden></p>
       <ul id="search-results" class="sr__list" role="listbox" aria-label={t('search.results')} data-search-results></ul>
       <div class="sr__empty" data-search-empty hidden>
-        <Pixel name="cat" scale={4} />
+        <Pixel name="c4" scale={4} />
         <p class="display">{t('search.emptyTitle')}</p>
         <p>{t('search.emptyText')}</p>
       </div>
