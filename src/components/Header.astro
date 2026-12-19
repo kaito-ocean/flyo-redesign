@@ -1,0 +1,253 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Scribble from './deco/Scribble.astro';
+import { t as tr, path, altLang } from '../i18n/strings.js';
+import { socials, headerSocials } from '../lib/socials.js';
+import { site } from '../lib/catalog.js';
+
+interface Props { lang: 'ru' | 'en'; page: string; slug: string }
+const { lang, page, slug } = Astro.props;
+const t = tr(lang);
+const nav = [
+  { key: 'home', href: path(lang) },
+  { key: 'videos', href: path(lang, 'videos/') },
+  { key: 'portfolio', href: path(lang, 'portfolio/') },
+  { key: 'socials', href: path(lang, 'socials/') },
+  { key: 'faq', href: path(lang, 'faq/') },
+];
+const other = altLang(lang);
+const otherHref = path(other, slug);
+---
+<header class="site-header">
+  <div class="hd wrap">
+    <div class="hd__logo"><Logo lang={lang} /></div>
+
+    <nav class="hd__nav" aria-label={t('nav.main')}>
+      <ul>
+        {nav.map((n) => (
+          <li>
+            <a href={n.href} class="hd__link" aria-current={page === n.key ? 'page' : undefined}>
+              {t(`nav.${n.key}`)}
+              {page === n.key && <Scribble name="arrow-short" class="hd__arrow" />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hd__right">
+      <a class="hd__live" href={site.links.twitch} data-twitch-live={site.twitchUser} target="_blank" rel="noopener noreferrer" hidden>
+        <span class="dot" aria-hidden="true"></span>{t('live')}<span class="sr-only">Twitch {t('newtab')}</span>
+      </a>
+      <ul class="hd__socials">
+        {headerSocials.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} ${t('newtab')}`} title={s.label}>
+              <Icon name={s.platform} size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="hd__btn" data-search-open aria-label={t('search.label')} title={t('search.label')}>
+        <Icon name="search" size={18} />
+      </button>
+      <div class="hd__lang" role="group" aria-label={t('nav.language')}>
+        <span aria-current="true">{lang.toUpperCase()}</span>
+        <a href={otherHref} data-lang-switch={other} lang={other} aria-label={t('nav.switch')}>{other.toUpperCase()}</a>
+      </div>
+      <button type="button" class="hd__btn hd__menu" data-menu-open aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" size={22} />
+      </button>
+    </div>
+  </div>
+  <svg class="hd__rule" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 7 L60 5 L118 8 L170 4 L240 7 L300 6 L362 9 L420 5 L496 7 L560 4 L640 8 L702 6 L770 7 L840 4 L905 8 L960 6 L1030 7 L1100 4 L1160 8 L1240 6 L1300 8 L1380 5 L1440 7" fill="none" stroke="#f5f3f1" stroke-opacity=".55" stroke-width="1.4" />
+  </svg>
+
+  <dialog id="mobile-menu" class="mm" aria-label={t('nav.main')}>
+    <div class="mm__sheet paper">
+      <div class="mm__top">
+        <Logo lang={lang} />
+        <button type="button" class="win__ctl mm__close" data-menu-close aria-label={t('nav.closeMenu')}>
+          <svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg>
+        </button>
+      </div>
+      <nav aria-label={t('nav.main')}>
+        <ul class="mm__nav">
+          {nav.map((n, i) => (
+            <li style={`--r:${[-2, 1.5, -1, 2, -1.5][i]}deg`}>
+              <a href={n.href} class="display" aria-current={page === n.key ? 'page' : undefined}>
+                <span class="pixel">0{i + 1}</span>{t(`nav.${n.key}`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul class="mm__socials">
+        {socials.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} ${t('newtab')}`}>
+              <Icon name={s.platform} size={22} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mm__lang">
+        <span aria-current="true">{lang.toUpperCase()}</span> /
+        <a href={otherHref} data-lang-switch={other} lang={other} aria-label={t('nav.switch')}>{other.toUpperCase()}</a>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(rgb(16 16 16 / 0.96), rgb(16 16 16 / 0.9));
+    backdrop-filter: blur(6px);
+  }
+  .hd {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    height: var(--header-h);
+  }
+  .hd__logo { padding-top: 6px; }
+  .hd__nav ul { display: flex; justify-content: center; gap: clamp(14px, 2.6vw, 40px); }
+  .hd__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 21px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .hd__link::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 6px;
+    height: 4px;
+    background: var(--pink);
+    transform: scaleX(0) skewX(-12deg);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease-out);
+  }
+  .hd__link:hover::after { transform: scaleX(1) skewX(-12deg); }
+  .hd__link[aria-current='page'] {
+    padding: 0 7px;
+    color: var(--ink);
+    background: var(--pink);
+    min-height: 30px;
+    box-shadow: 2px 2px 0 var(--white);
+    transform: rotate(-2deg);
+  }
+  .hd__link[aria-current='page']::after { display: none; }
+  .hd__arrow {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 30px;
+    color: var(--pink);
+    transform: translate(-30%, 4px) rotate(200deg);
+  }
+
+  .hd__right { display: flex; align-items: center; gap: 6px; }
+  .hd__socials { display: flex; gap: 0; }
+  .hd__socials a, .hd__btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 40px;
+    color: var(--white);
+    background: none;
+    border: 0;
+    transition: color 0.15s ease, transform 0.25s var(--ease-spring);
+  }
+  .hd__socials a:hover, .hd__btn:hover { color: var(--pink); transform: rotate(-6deg) translateY(-2px); }
+  .hd__btn { border: 1px solid rgb(245 243 241 / 0.6); width: 38px; height: 34px; margin-left: 6px; }
+  .hd__lang {
+    display: flex;
+    align-items: center;
+    margin-left: 6px;
+    border: 1px solid var(--white);
+    font: 9px/1 var(--f-pixel);
+  }
+  .hd__lang > * { display: grid; place-items: center; height: 32px; padding: 0 8px; }
+  .hd__lang span { background: var(--white); color: var(--ink); }
+  .hd__lang a:hover { background: var(--pink); color: var(--ink); }
+  .hd__menu { display: none; }
+  .hd__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 8px;
+    margin-right: 6px;
+    background: var(--pink);
+    color: var(--ink);
+    font: 8px/1 var(--f-pixel);
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+    box-shadow: 2px 2px 0 var(--white);
+  }
+  .hd__live .dot { width: 7px; height: 7px; background: var(--ink); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hd__rule { display: block; width: 100%; height: 14px; margin-top: -7px; }
+
+  @media (max-width: 1180px) {
+    .hd__socials { display: none; }
+  }
+  @media (max-width: 47.99rem) {
+    :root { --header-h: 68px; }
+    .hd { grid-template-columns: 1fr auto; gap: 8px; }
+    .hd__nav, .hd__lang { display: none; }
+    .hd__menu { display: grid; }
+  }
+
+  /* mobile menu: a sheet of paper torn off the magazine */
+  .mm {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+  }
+  .mm::backdrop { background: rgb(8 8 8 / 0.82); backdrop-filter: blur(2px); }
+  .mm[open] .mm__sheet { animation: mm-in 0.45s var(--ease-spring); }
+  @keyframes mm-in { from { transform: translateY(-14px) rotate(-2deg); opacity: 0; } }
+  .mm__sheet {
+    min-height: 100%;
+    padding: 18px 20px 28px;
+    clip-path: polygon(0 0, 100% 0, 100% 96%, 92% 98%, 84% 96.5%, 70% 99%, 58% 97%, 44% 99.4%, 30% 97.2%, 16% 99%, 6% 97%, 0 98.6%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .mm__top { display: flex; justify-content: space-between; align-items: center; }
+  .mm__close { width: 40px; height: 36px; }
+  .mm__close svg { width: 14px; height: 14px; }
+  .mm__nav { display: grid; gap: 4px; }
+  .mm__nav li { transform: rotate(var(--r)); }
+  .mm__nav a { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; font-size: 48px; }
+  .mm__nav a .pixel { font-style: normal; color: var(--pink); font-size: 9px; }
+  .mm__nav a[aria-current='page'] { color: var(--pink); }
+  .mm__socials { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mm__socials a { display: grid; place-items: center; width: 46px; height: 46px; background: var(--ink); color: var(--white); }
+  .mm__lang { font: 10px/1 var(--f-pixel); }
+  .mm__lang a { display: inline-block; padding: 12px 6px; text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+</style>

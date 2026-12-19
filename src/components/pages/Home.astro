@@ -1,0 +1,604 @@
+---
+import VideoCard from '../VideoCard.astro';
+import Logo from '../Logo.astro';
+import Icon from '../Icon.astro';
+import TornPaper from '../deco/TornPaper.astro';
+import Scribble from '../deco/Scribble.astro';
+import Pixel from '../deco/Pixel.astro';
+import RetroWindow from '../deco/RetroWindow.astro';
+import { torn } from '../../lib/torn.js';
+import { site, card, channelBy } from '../../lib/catalog.js';
+import { compact, plural } from '../../lib/format.js';
+import { t as tr, path, asset } from '../../i18n/strings.js';
+
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+
+const hero = card(site.heroId, lang)!;
+const heroChannel = channelBy(hero.channel);
+const heroSub = heroChannel?.subscribe ?? `https://www.youtube.com/channel/${hero.channelId}?sub_confirmation=1`;
+const latest = site.rows.latest.map((id) => card(id, lang)).filter(Boolean);
+const edits = site.rows['cat-edits'].map((id) => card(id, lang)).filter(Boolean);
+const portfolio = site.rows.portfolio.map((id) => card(id, lang)).filter(Boolean);
+
+const subsLabel = (n: number) => {
+  const s = compact(n, lang);
+  const k = plural(lang, n, s !== String(n));
+  return lang === 'ru' ? `${s} ${{ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчика' }[k]}` : `${s} ${k === 'one' ? 'subscriber' : 'subscribers'}`;
+};
+const videosLabel = (n: number) => (lang === 'ru' ? `${n} видео` : `${n} ${n === 1 ? 'video' : 'videos'}`);
+
+// cover imagery: flyo's own thumbnails, printed in grayscale
+const coverMain = 'https://i.ytimg.com/vi/Gl-H6N_Ni8E/maxresdefault.jpg';
+const coverScrap = asset('media/maxresdefault_21pOTM.webp');
+const tilts = [-1.2, 0.9, -0.6, 1.3, -1, 0.5, 1.1, -0.8, 0.7, -1.3, 0.4, -0.5];
+---
+
+<!-- ============================================================ COVER -->
+<div class="cover wrap" data-parallax-root>
+  <div class="cover__stage" aria-hidden="true">
+    <!-- grey ripped strips on the left, like layered magazine scraps -->
+    <div class="strip strip--1 paper paper--grey" style={`clip-path:${torn('strip1', { depth: 12, edges: 'tb', steps: 18 })}`}></div>
+    <div class="strip strip--2 paper paper--news" style={`clip-path:${torn('strip2', { depth: 9, edges: 'tbr', steps: 16 })}`}></div>
+
+    <!-- secondary scrap: Dust II frame from the CS2 MENACE edit -->
+    <div class="scrap lift px-layer" style="--d:10">
+      <div class="scrap__paper paper" style={`clip-path:${torn('scrap', { depth: 10 })}`}>
+        <div class="print scrap__print" style={`clip-path:${torn('scrap-in', { depth: 6 })}`}>
+          <img src={coverScrap} alt="" width="1280" height="720" decoding="async" />
+        </div>
+      </div>
+    </div>
+
+    <!-- main printed photo: flyo's Cache thumbnail -->
+    <div class="photo lift px-layer" style="--d:18">
+      <div class="photo__paper paper" style={`clip-path:${torn('photo', { depth: 16, steps: 30 })}`}>
+        <div class="print photo__print" style={`clip-path:${torn('photo-in', { depth: 9, steps: 30 })}`}>
+          <img src={coverMain} alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+        </div>
+      </div>
+    </div>
+    <span class="tape" style="left:46%;top:2%;transform:rotate(-8deg)"></span>
+    <span class="tape" style="right:2%;bottom:20%;transform:rotate(74deg)"></span>
+
+    <div class="pxsmile sticker sticker--outlined px-layer" style="--r:8deg;--d:28"><Pixel name="smiley" scale={8} /></div>
+
+    <!-- graffiti layer -->
+    <Scribble name="star-graffiti" class="g-star px-layer" style="--d:24" />
+    <Scribble name="sparkle" class="g-spark g-spark--1" />
+    <Scribble name="sparkle" class="g-spark g-spark--2" />
+    <Scribble name="cross" class="g-cross" />
+    <Scribble name="smiley" class="g-smiley" />
+    <p class="g-cs2 hand">{t('deco.cs2')}</p>
+    <Scribble name="underline-double" class="g-cs2-line" />
+    <div class="checker checker--cover"></div>
+    <div class="barcode sticker" style="--r:4deg">
+      <span class="barcode__bars"></span>
+      <span class="barcode__txt pixel">flyo405 · {t('deco.issue')} 01</span>
+    </div>
+    <div class="pxcursor px-layer" style="--d:30"><Pixel name="cursor" scale={4} /></div>
+  </div>
+
+  <div class="cover__brand">
+    <Logo lang={lang} size="hero" link={false} class="cover__logo" />
+    <p class="cover__tag hand">
+      {t('deco.tagline')}
+      <Scribble name="arrow-short" class="cover__tag-arrow" />
+    </p>
+  </div>
+
+  <RetroWindow title={t('deco.windowTitle')} bar="blue" closable closeLabel={t('deco.closeWindow')} class="cover__win" data-win>
+    <div class="cw">
+      <Pixel name="cat" scale={3} />
+      <p>{t('deco.windowAsk')}</p>
+    </div>
+    <div class="cw__btns">
+      <a class="cw__btn" href={heroSub} target="_blank" rel="noopener noreferrer">{t('deco.yes')}<span class="sr-only"> - {t('hero.subscribe')} {hero.channel} {t('newtab')}</span></a>
+      <button type="button" class="cw__btn" data-win-close>{t('deco.no')}</button>
+    </div>
+    <div class="cw__hand" aria-hidden="true"><Pixel name="cursor" scale={3} /></div>
+  </RetroWindow>
+  <div class="cover__rip" aria-hidden="true">
+    <div class="cover__rip-paper paper paper--grey" style={`clip-path:${torn('cover-rip', { depth: 9, edges: 'tb', steps: 40 })}`}>
+      <span class="pixel">counter-strike 2</span><span class="pixel">//</span><span class="pixel">flyo405.com</span><span class="pixel">//</span><span class="pixel">{t('deco.issue')} #01</span><span class="pixel">//</span><span class="pixel">{new Date().getFullYear()}</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ NEW VIDEO -->
+<section class="nv wrap" data-flip-root data-queue aria-labelledby="hero-title">
+  <h2 class="nv__head display section-title" data-reveal>
+    {t('hero.label')}
+    <Scribble name="chevrons" class="chev" />
+  </h2>
+  <Scribble name="star-outline" class="nv__star" />
+
+  <div class="nv__grid">
+    <a class="nv__thumb lift" href={hero.url} data-video-id={hero.id} aria-label={`${t('hero.watch')}: ${hero.title}`}>
+      <div class="nv__paper paper" style={`clip-path:${torn('nv-thumb', { depth: 8, edges: 'rb', steps: 28 })}`}>
+        <div class="nv__media" data-flip>
+          <picture>
+            <img
+              src={asset('media/maxresdefault_JlYG0.webp')}
+              srcset={`${asset('media/maxresdefault_24VhE2.webp')} 640w, ${asset('media/maxresdefault_18ur7W.webp')} 960w, ${asset('media/maxresdefault_JlYG0.webp')} 1280w`}
+              sizes="(min-width: 1100px) 760px, 94vw"
+              alt=""
+              width="1280"
+              height="720"
+              decoding="async"
+            />
+          </picture>
+          <span class="nv__time pixel">{hero.time}</span>
+          <span class="nv__play" aria-hidden="true">
+            <span class="nv__playbtn"><Icon name="play" size={30} /></span>
+            <span class="nv__seek"><i style="width:34%"></i></span>
+          </span>
+        </div>
+      </div>
+    </a>
+
+    <TornPaper seed="nv-panel" depth={12} rotate={1.4} class="nv__panel" innerClass="nv__panel-in">
+      <p class="label-pink">{t('hero.label')}</p>
+      <h1 id="hero-title" class="nv__title display">{hero.title}</h1>
+      <dl class="nv__meta">
+        <div><dt class="pixel">{lang === 'ru' ? 'канал' : 'channel'}</dt><dd>{hero.channel}</dd></div>
+        <div><dt class="pixel">{lang === 'ru' ? 'просмотры' : 'views'}</dt><dd>{hero.viewsLabel}</dd></div>
+        <div><dt class="pixel">{lang === 'ru' ? 'дата' : 'date'}</dt><dd><time datetime={hero.date}>{hero.longDate}</time></dd></div>
+        <div><dt class="pixel">{lang === 'ru' ? 'длина' : 'length'}</dt><dd><span class="mono" aria-hidden="true">{hero.timecode}</span><span class="sr-only">{hero.durationLabel}</span></dd></div>
+      </dl>
+      <div class="nv__actions">
+        <a class="btn btn--pink" href={hero.url} data-video-id={hero.id}><Icon name="play" size={16} />{t('hero.watch')}</a>
+        <a class="btn" href={heroSub} target="_blank" rel="noopener noreferrer">
+          <Icon name="youtube" size={18} />{t('hero.subscribe')}<span class="sr-only">{hero.channel} {t('newtab')}</span>
+        </a>
+      </div>
+      <a class="nv__yt link-hand" href={hero.url} target="_blank" rel="noopener noreferrer" title={t('hero.youtube')}>
+        {t('hero.youtube')}<Icon name="arrow-ne" size={14} /><span class="sr-only">{t('newtab')}</span>
+      </a>
+      <Pixel name="heart" scale={3} class="nv__heart" />
+    </TornPaper>
+    <div class="nv__note" aria-hidden="true">
+      <Scribble name="arrow-loop" class="nv__arrow" />
+      <span class="hand">{t('deco.watchMe')}</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LATEST -->
+<section class="sec wrap" aria-labelledby="latest-title">
+  <header class="sec__head" data-reveal>
+    <h2 id="latest-title" class="display section-title">{t('row.latest')}<Scribble name="chevrons" class="chev" /></h2>
+    <span class="sec__no pixel" aria-hidden="true">{t('deco.issue')} #01</span>
+    <a class="link-hand" href={path(lang, 'videos/')}>{t('row.seeAll')}<Icon name="arrow" size={14} /></a>
+  </header>
+  <div class="latest" data-queue data-reveal-group>
+    {latest.map((c, i) => (
+      <VideoCard
+        c={c}
+        lang={lang}
+        no={i + 1}
+        tilt={tilts[i % tilts.length]}
+        size={i === 0 ? 'lg' : 'std'}
+        class={`latest__item latest__item--${i}${i === 0 ? ' vcard--backed' : ''}${i === 3 || i === 8 ? ' vcard--taped' : ''}`}
+        note={i === 0 ? t('deco.clickMe') : undefined}
+        sizes={i === 0 ? '(min-width: 1100px) 640px, 94vw' : '(min-width: 1100px) 300px, (min-width: 700px) 45vw, 92vw'}
+        eager={i < 3}
+      />
+    ))}
+  </div>
+</section>
+
+<!-- ============================================================ EDITS -->
+<section class="edits wrap" aria-labelledby="edits-title">
+  <TornPaper seed="edits-board" depth={18} rotate={-0.8} class="edits__board" innerClass="edits__in">
+    <header class="sec__head sec__head--ink" data-reveal>
+      <h2 id="edits-title" class="display section-title">{t('row.edits')}<Scribble name="chevrons" class="chev" /></h2>
+      <span class="sec__no pixel" aria-hidden="true">{t('deco.pinned')} · {edits.length}</span>
+      <a class="link-hand" href={path(lang, 'videos/?cat=edits')}>{t('row.seeAll')}<Icon name="arrow" size={14} /></a>
+    </header>
+    <ul class="edits__grid" data-queue data-reveal-group>
+      {edits.map((c, i) => (
+        <li class="edits__pin" style={`--enter-r:${[-6, 5, -4, 6, -5][i]}deg`}>
+          <span class="tape edits__tape" style={`transform:rotate(${[-6, 4, -3, 7, -5][i]}deg)`}></span>
+          <span class="edits__label label-pink">edit {String(i + 1).padStart(2, '0')}</span>
+          <VideoCard c={c} lang={lang} tilt={[-2.2, 1.6, -1.2, 2, -1.6][i]} class="on-paper" sizes="(min-width: 1100px) 260px, 45vw" />
+        </li>
+      ))}
+    </ul>
+    <div class="edits__deco" aria-hidden="true">
+      <Pixel name="star" scale={4} />
+      <Scribble name="zigzag" class="edits__zig" />
+      <Pixel name="pad" scale={3} />
+    </div>
+  </TornPaper>
+</section>
+
+<!-- ============================================================ PORTFOLIO -->
+<section class="sec pf wrap" aria-labelledby="portfolio-title">
+  <header class="sec__head" data-reveal>
+    <h2 id="portfolio-title" class="display section-title">{t('row.portfolio')}<Scribble name="chevrons" class="chev" /></h2>
+    <span class="sec__no pixel" aria-hidden="true">{t('deco.contactSheet')}</span>
+    <a class="link-hand" href={path(lang, 'portfolio/')}>{t('row.allWork')}<Icon name="arrow" size={14} /></a>
+  </header>
+  <div class="pf__sheet" data-queue data-reveal-group>
+    {portfolio.map((c, i) => (
+      <VideoCard
+        c={c}
+        lang={lang}
+        no={i + 1}
+        tilt={[0.6, -1.1, 1.2, -0.7, 0.9, -1.2][i]}
+        size={i === 0 ? 'lg' : 'std'}
+        class={`pf__item pf__item--${i}${i === 0 ? ' vcard--backed' : ''}`}
+        tornEdges={i % 2 === 1}
+        sizes={i === 0 ? '(min-width: 1100px) 640px, 94vw' : '(min-width: 1100px) 300px, 45vw'}
+      />
+    ))}
+    <p class="pf__feat hand" aria-hidden="true">{t('portfolio.featured')}!</p>
+  </div>
+</section>
+
+<!-- ============================================================ WORKED WITH -->
+<section class="ww wrap" aria-labelledby="ww-title" data-reveal>
+  <TornPaper seed="ww" variant="dark" depth={10} rotate={-1} class="ww__strip" innerClass="ww__in">
+    <h2 id="ww-title" class="ww__title display">{t('workedWith')}</h2>
+    <ul class="ww__list">
+      {site.workedWith.map((w, i) => (
+        <li style={`--r:${[-5, 3, -2][i % 3]}deg`}>
+          <a class="sticker ww__sticker" href={w.url} target="_blank" rel="noopener noreferrer">
+            {w.avatar && <img class="avatar ww__av" src={w.avatar} alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial={w.name[0]} />}
+            <span class="ww__name">{w.name}</span>
+            <span class="sr-only">{t('newtab')}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn--pink ww__order" href={site.contact} target="_blank" rel="noopener noreferrer">
+      {t('orderEdit')}<Icon name="arrow-ne" size={16} /><span class="sr-only">{t('newtab')}</span>
+    </a>
+  </TornPaper>
+</section>
+
+<!-- ============================================================ CHANNELS -->
+<section class="ch wrap" aria-labelledby="channels-title">
+  <h2 id="channels-title" class="display section-title" data-reveal>{t('channels')}<Scribble name="chevrons" class="chev" /></h2>
+  <div class="ch__grid" data-reveal-group>
+    {site.channels.map((c, i) => (
+      <RetroWindow title={c.handle} bar={i === 0 ? 'pink' : 'blue'} as="article" class={`chw chw--${i}`}>
+        <div class="chw__body">
+          <div class="chw__av">
+            {c.avatar && <img class="avatar" src={c.avatar} alt="" width="88" height="88" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial={c.name[0].toUpperCase()} />}
+          </div>
+          <div class="chw__info">
+            <h3 class="chw__name display"><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}<span class="sr-only">{t('newtab')}</span></a></h3>
+            <p class="chw__handle mono">{c.handle}</p>
+            <p class="chw__stats">
+              <span class="chw__stat"><b>{subsLabel(c.subscribers)}</b></span>
+              <span aria-hidden="true">·</span>
+              <span class="chw__stat"><b>{videosLabel(c.videoCount)}</b></span>
+            </p>
+          </div>
+        </div>
+        <div class="chw__bar">
+          <span class="chw__url mono" aria-hidden="true">{c.url.replace('https://www.', '')}</span>
+          <a class="btn btn--sm btn--pink" href={c.subscribe} target="_blank" rel="noopener noreferrer">
+            <Icon name="youtube" size={16} />{t('hero.subscribe')}<span class="sr-only">{c.handle} {t('newtab')}</span>
+          </a>
+        </div>
+        {i === 1 && <Pixel name="bubble" scale={3} class="chw__bubble" />}
+        {i === 0 && <Pixel name="soldier" scale={3} class="chw__soldier" />}
+      </RetroWindow>
+    ))}
+  </div>
+</section>
+
+<style>
+  /* ---------------------------------------------------------------- cover */
+  .cover {
+    --mx: 0;
+    --my: 0;
+    position: relative;
+    height: clamp(620px, 56vw, 780px);
+    margin-top: 18px;
+  }
+  .cover__stage { position: absolute; inset: 0; }
+  .px-layer { translate: calc(var(--mx) * var(--d, 10) * -0.5px) calc(var(--my) * var(--d, 10) * -0.4px); transition: translate 0.6s var(--ease-out); }
+
+  .strip { position: absolute; }
+  .strip--1 { left: -4%; top: 14%; width: 38%; height: 110px; transform: rotate(-7deg); opacity: 0.85; }
+  .strip--2 { left: -2%; top: 64%; width: 30%; height: 150px; transform: rotate(4deg); opacity: 0.9; }
+
+  .scrap { position: absolute; right: -1%; top: 0; width: 41%; aspect-ratio: 16 / 10; transform: rotate(3deg); }
+  .scrap__paper { position: absolute; inset: 0; padding: 12px; }
+  .scrap__print { height: 100%; }
+  .scrap__print img { object-position: 60% 30%; }
+
+  .photo { position: absolute; left: 25%; top: 6%; width: 60%; height: 80%; transform: rotate(-2deg); }
+  .photo__paper { position: absolute; inset: 0; padding: 16px 18px 20px; }
+  .photo__print { height: 100%; }
+  /* the source thumbnail is letterboxed: crop the black bars off the print */
+  .photo__print img { object-position: 14% 50%; transform: scale(1.24); transform-origin: 8% 50%; }
+
+  .pxsmile { position: absolute; right: 1%; top: 44%; z-index: 4; }
+  .g-star { position: absolute; left: 13%; top: 7%; width: 19%; color: var(--pink); transform: rotate(-12deg); z-index: 3; }
+  .g-spark { position: absolute; color: var(--white); }
+  .g-spark--1 { left: 34%; top: 2%; width: 26px; }
+  .g-spark--2 { left: 4%; top: 52%; width: 18px; }
+  .g-cross { position: absolute; left: 88%; top: 88%; width: 22px; color: var(--white); opacity: 0.7; }
+  .g-smiley { position: absolute; left: 22%; top: 46%; width: 46px; color: var(--pink); transform: rotate(10deg); z-index: 3; }
+  .g-cs2 {
+    position: absolute;
+    left: 1%;
+    top: 27%;
+    max-width: 20%;
+    font-size: clamp(30px, 3.4vw, 50px);
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: var(--white);
+    transform: rotate(-9deg);
+    z-index: 3;
+    text-shadow: 3px 3px 0 var(--ink);
+  }
+  .g-cs2-line { position: absolute; left: 2%; top: 43%; width: 17%; color: var(--pink); transform: rotate(-9deg); z-index: 3; }
+  .checker { background: var(--tx-checker); border: 2px solid var(--ink); }
+  .checker--cover { position: absolute; right: 16%; bottom: 2%; width: 96px; height: 64px; transform: rotate(-6deg); z-index: 3; box-shadow: 4px 4px 0 rgb(0 0 0 / 0.6); }
+  .pxcursor { position: absolute; left: 70%; top: 66%; z-index: 6; filter: drop-shadow(3px 3px 0 rgb(0 0 0 / 0.6)); }
+
+  .cover__brand { position: absolute; left: 15%; top: 47%; z-index: 5; pointer-events: none; }
+  .barcode {
+    position: absolute;
+    right: 3%;
+    bottom: 1%;
+    z-index: 4;
+    display: grid;
+    gap: 3px;
+    padding: 6px 8px 5px;
+    background: #fff;
+    border: 1px solid var(--ink);
+  }
+  .barcode__bars {
+    display: block;
+    width: 92px;
+    height: 34px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3px, var(--ink) 3px 4px, transparent 4px 7px, var(--ink) 7px 10px, transparent 10px 11px, var(--ink) 11px 12px, transparent 12px 15px);
+  }
+  .barcode__txt { font-size: 6px; color: var(--ink); text-align: center; }
+  .cover__rip { position: absolute; left: calc(var(--gutter) * -1); right: calc(var(--gutter) * -1); bottom: -46px; z-index: 6; transform: rotate(-1.2deg); filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.5)); pointer-events: none; }
+  .cover__rip-paper { display: flex; justify-content: space-around; align-items: center; gap: 20px; height: 38px; padding: 0 40px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .cover__rip-paper .pixel { font-size: 8px; }
+  .cover__tag {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 0 18%;
+    color: var(--pink);
+    font-size: clamp(30px, 3.4vw, 48px);
+    transform: rotate(-5deg);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .cover__tag-arrow { width: 54px; }
+
+  .cover__win { position: absolute; left: 1.5%; bottom: 4%; width: 236px; z-index: 7; transform: rotate(-2deg); }
+  .cw { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; }
+  .cw__btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .cw__btn {
+    display: grid;
+    place-items: center;
+    min-width: 72px;
+    height: 30px;
+    padding: 0 10px;
+    background: var(--os);
+    border: 1px solid var(--ink);
+    box-shadow: inset 1px 1px 0 var(--os-hi), inset -1px -1px 0 var(--os-lo);
+    font: 600 14px/1 var(--f-body);
+    color: var(--ink);
+  }
+  .cw__btn:first-child { outline: 1px dotted var(--ink); outline-offset: -4px; }
+  .cw__btn:hover { background: var(--pink); }
+  .cw__btn:active { box-shadow: inset 1px 1px 0 var(--os-lo), inset -1px -1px 0 var(--os-hi); transform: translate(1px, 1px); }
+  .cw__hand { position: absolute; left: 92px; bottom: -26px; pointer-events: none; }
+
+  /* ---------------------------------------------------------------- new video */
+  .nv { position: relative; margin-top: clamp(40px, 6vw, 90px); }
+  .nv__head { margin-bottom: 26px; transform: rotate(-1.5deg); }
+  .nv__star { position: absolute; right: 4%; top: -14px; width: 70px; color: var(--pink); transform: rotate(12deg); }
+  .nv__grid { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px; align-items: center; }
+  .nv__thumb { display: block; transform: rotate(-1deg); transition: transform 0.4s var(--ease-spring); }
+  .nv__paper { padding: 12px 12px 30px; }
+  .nv__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+  .nv__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+  .nv__time { position: absolute; right: 10px; bottom: 10px; padding: 6px 7px 5px; background: var(--ink); color: var(--white); font-size: 10px; z-index: 2; }
+  .nv__play { position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 10px; }
+  .nv__playbtn {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 56px;
+    background: var(--os);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: inset 2px 2px 0 var(--os-hi), inset -2px -2px 0 var(--os-lo), 4px 4px 0 var(--ink);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .nv__seek { width: 140px; height: 10px; background: var(--ink); border: 1px solid var(--paper); }
+  .nv__seek i { display: block; height: 100%; background: var(--pink); }
+  @media (hover: hover) {
+    .nv__thumb:hover { transform: rotate(0deg) translateY(-3px); }
+    .nv__thumb:hover .nv__media img { transform: scale(1.03); }
+    .nv__thumb:hover .nv__playbtn { background: var(--pink); }
+  }
+  .nv__thumb:active .nv__playbtn { transform: translate(2px, 2px); box-shadow: inset 2px 2px 0 var(--os-lo), 2px 2px 0 var(--ink); }
+  .nv__thumb:focus-visible { outline-offset: 6px; }
+
+  .nv__panel { z-index: 2; margin-left: -60px; }
+  .nv__panel :global(.nv__panel-in) { padding: 34px 32px 30px 40px; }
+  .nv__title { margin-top: 16px; font-size: clamp(40px, 5vw, 72px); overflow-wrap: anywhere; text-transform: none; }
+  .nv__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 20px; padding-top: 16px; border-top: 2px dashed rgb(8 8 8 / 0.35); }
+  .nv__meta dt { font-size: 7px; color: #6b6565; margin-bottom: 4px; }
+  .nv__meta dd { font-weight: 650; font-size: 16px; }
+  .nv__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .nv__yt { margin-top: 10px; }
+  .nv__heart { position: absolute; right: 22px; top: 22px; transform: rotate(10deg); }
+  .nv__note { position: absolute; left: 50%; bottom: -54px; display: flex; align-items: flex-end; gap: 4px; color: var(--pink); pointer-events: none; }
+  .nv__note .hand { font-size: 34px; transform: rotate(-4deg); text-shadow: 2px 2px 0 var(--ink); }
+  .nv__arrow { width: 110px; transform: scaleX(-1) rotate(-160deg); }
+
+  /* ---------------------------------------------------------------- shared section head */
+  .sec { margin-top: var(--section); }
+  .sec__head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 34px; }
+  .sec__head .section-title { transform: rotate(-1.5deg); }
+  .sec__no { color: var(--grey); font-size: 8px; margin-bottom: 8px; }
+  .sec__head .link-hand { margin-left: auto; }
+  .sec__head--ink { color: var(--ink); }
+  .sec__head--ink .section-title { text-shadow: 3px 3px 0 rgb(240 68 161 / 0.35); }
+  .sec__head--ink .sec__no { color: #6b6565; }
+
+  /* ---------------------------------------------------------------- latest: magazine grid */
+  .latest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 30px; }
+  .latest :global(.latest__item--0) { grid-column: span 2; grid-row: span 2; }
+  .latest :global(.latest__item--5) { grid-column: span 2; }
+  .latest :global(.latest__item--5 .vcard__title) { font-size: clamp(22px, 2vw, 30px); }
+  .latest :global(.latest__item:nth-child(3n + 2)) { margin-top: 14px; }
+
+  /* ---------------------------------------------------------------- edits: pinned board */
+  .edits { margin-top: var(--section); }
+  .edits__board :global(.edits__in) { padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(28px, 3vw, 40px); }
+  .edits__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 24px; }
+  .edits__pin { position: relative; padding-top: 10px; }
+  .edits__pin:nth-child(even) { margin-top: 36px; }
+  .edits__tape { left: 50%; top: -2px; translate: -50% 0; }
+  .edits__label { position: absolute; left: -8px; top: 26px; z-index: 5; transform: rotate(-8deg); }
+  .edits__grid :global(.vcard__frame) { box-shadow: 0 10px 18px rgb(0 0 0 / 0.35); background-color: #fff; }
+  .edits__deco { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-top: 4px; color: var(--pink); }
+  .edits__zig { width: 110px; }
+  :global(.on-paper) :global(.vcard__meta) { color: #5b5555; }
+  :global(.on-paper .vcard__meta .ch) { color: var(--ink); font-weight: 600; }
+  :global(.on-paper .vcard__title) { color: var(--ink); }
+
+  /* ---------------------------------------------------------------- portfolio: contact sheet */
+  .pf__sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px 40px;
+    padding: 40px 40px 44px;
+    background: #161616;
+    background-image: var(--tx-noise-soft);
+    background-size: 180px;
+    border: 1px solid #2a2a2a;
+    box-shadow: inset 0 0 0 6px #121212, inset 0 0 0 7px #2a2a2a;
+  }
+  .pf__sheet::before {
+    /* film-strip sprocket holes */
+    content: '';
+    position: absolute;
+    inset: 8px 8px auto;
+    height: 10px;
+    background: repeating-linear-gradient(90deg, transparent 0 14px, #2e2e2e 14px 26px);
+    opacity: 0.8;
+  }
+  .pf__sheet :global(.pf__item--0) { grid-column: span 2; grid-row: span 2; }
+  .pf__feat { position: absolute; left: 44%; top: -26px; z-index: 6; color: var(--pink); font-size: 34px; transform: rotate(-6deg); text-shadow: 2px 2px 0 var(--ink); pointer-events: none; }
+
+  /* ---------------------------------------------------------------- worked with */
+  .ww { margin-top: var(--section); }
+  .ww__strip :global(.ww__in) { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 34px 40px; }
+  .ww__title { font-size: clamp(32px, 3.4vw, 46px); color: var(--white); }
+  .ww__list { display: flex; flex-wrap: wrap; gap: 18px 26px; flex: 1; }
+  .ww__sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 6px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    outline: 3px solid var(--white);
+    border-radius: 40px;
+  }
+  .ww__sticker:hover { background: var(--pink); }
+  .ww__av { width: 44px; height: 44px; box-shadow: none; border: 2px solid var(--ink); }
+  .ww__name { font-family: var(--f-display); font-weight: 800; font-style: italic; font-size: 22px; }
+  .ww__order { margin-left: auto; }
+
+  /* ---------------------------------------------------------------- channels */
+  .ch { margin-top: var(--section); }
+  .ch .section-title { margin-bottom: 34px; transform: rotate(-1.5deg); }
+  .ch__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
+  :global(.chw) { position: relative; }
+  :global(.chw--0) { transform: rotate(-1deg); }
+  :global(.chw--1) { transform: rotate(1.2deg); margin-top: 24px; }
+  .chw__body { display: flex; align-items: center; gap: 20px; padding: 10px 6px 14px; }
+  .chw__av { flex: none; padding: 5px; background: #fff; border: 1px solid var(--ink); box-shadow: inset -1px -1px 0 var(--os-lo); }
+  .chw__av :global(.avatar) { width: 88px; height: 88px; border-radius: 0; box-shadow: none; border: 0; }
+  .chw__name { font-size: clamp(34px, 3.4vw, 48px); text-transform: none; }
+  .chw__name a:hover { color: var(--pink); }
+  .chw__handle { margin-top: 4px; font-size: 14px; color: #3d3939; }
+  .chw__stats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-size: 15px; }
+  .chw__stat b { font-weight: 700; }
+  .chw__bar { display: flex; align-items: center; gap: 14px; padding: 10px 6px 2px; border-top: 1px solid var(--os-lo); box-shadow: 0 -1px 0 var(--os-hi); }
+  .chw__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #4d4848; padding: 6px 8px; background: #fff; border: 1px solid var(--ink); box-shadow: inset 1px 1px 0 var(--os-lo); }
+  :global(.chw__bubble) { position: absolute; right: -14px; top: -40px; transform: rotate(6deg); }
+  :global(.chw__soldier) { position: absolute; left: -22px; bottom: -30px; transform: rotate(-4deg); filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.5)); }
+
+  /* ================================================================ tablet */
+  @media (max-width: 1100px) {
+    .cover { height: 640px; }
+    .photo { left: 18%; width: 74%; height: 72%; }
+    .scrap { width: 40%; top: -2%; }
+    .cover__brand { left: 6%; top: 56%; }
+    .cover__win { left: auto; right: 2%; bottom: 0; }
+    .g-cs2, .g-cs2-line, .strip--2 { display: none; }
+    .nv__grid { grid-template-columns: 1fr; }
+    .nv__panel { margin: -50px 4% 0 8%; }
+    .nv__note { display: none; }
+    .latest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .latest :global(.latest__item--5) { grid-column: auto; }
+    .edits__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pf__sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ch__grid { grid-template-columns: 1fr; }
+  }
+
+  /* ================================================================ mobile: re-composed, not shrunk */
+  @media (max-width: 700px) {
+    .cover { height: auto; display: grid; padding-bottom: 20px; }
+    .cover__stage { position: relative; inset: auto; height: 86vw; order: 2; margin-top: -8vw; }
+    .photo { left: 2%; top: 4%; width: 92%; height: 84%; }
+    .scrap { width: 52%; right: -4%; top: -6%; }
+    .pxsmile { right: -2%; top: 60%; }
+    .pxsmile :global(svg) { width: 72px; height: 72px; }
+    .g-star { left: -4%; top: -6%; width: 28%; }
+    .g-smiley, .pxcursor, .checker--cover, .strip--1, .barcode { display: none; }
+    .cover__rip { position: relative; order: 4; left: auto; right: auto; bottom: auto; margin: 34px calc(var(--gutter) * -1) 0; }
+    .cover__rip-paper .pixel:nth-child(n + 4) { display: none; }
+    .cover__brand { position: relative; left: auto; top: auto; order: 1; padding-top: 10px; z-index: 6; }
+    .cover__tag { margin-left: 30%; }
+    .cover__win { position: relative; order: 3; right: auto; left: 4%; bottom: auto; margin-top: -30px; }
+    .px-layer { translate: none; }
+
+    .nv__panel { margin: -30px 0 0; }
+    .nv__panel :global(.nv__panel-in) { padding: 26px 20px 24px 22px; }
+    .nv__play .nv__seek { display: none; }
+    .nv__playbtn { width: 56px; height: 44px; }
+    .nv__meta { grid-template-columns: 1fr 1fr; }
+
+    .latest { grid-template-columns: 1fr 1fr; gap: 30px 14px; }
+    .latest :global(.latest__item--0) { grid-column: 1 / -1; grid-row: auto; }
+    .latest :global(.latest__item:nth-child(3n + 2)) { margin-top: 0; }
+    .latest :global(.vcard__title) { font-size: 16px; }
+    .latest :global(.vcard__meta) { font-size: 12px; }
+
+    .edits__grid { grid-template-columns: 1fr 1fr; gap: 30px 16px; }
+    .edits__pin:nth-child(even) { margin-top: 20px; }
+    .pf__sheet { grid-template-columns: 1fr 1fr; padding: 26px 14px 20px; gap: 26px 14px; }
+    .pf__sheet :global(.pf__item--0) { grid-column: 1 / -1; grid-row: auto; }
+    .pf__feat { display: none; }
+    .ww__strip :global(.ww__in) { padding: 28px 20px; }
+    .ww__order { margin-left: 0; }
+    .chw__body { gap: 14px; }
+    .chw__av :global(.avatar) { width: 64px; height: 64px; }
+    :global(.chw__soldier) { display: none; }
+    :global(.chw__bubble) { right: 6px; top: -34px; }
+  }
+</style>

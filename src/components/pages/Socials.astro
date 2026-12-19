@@ -1,0 +1,153 @@
+---
+// A 2004 desktop full of custom shortcuts - one sticker per real destination, original order.
+import Icon from '../Icon.astro';
+import Scribble from '../deco/Scribble.astro';
+import Pixel from '../deco/Pixel.astro';
+import RetroWindow from '../deco/RetroWindow.astro';
+import { socials } from '../../lib/socials.js';
+import { site } from '../../lib/catalog.js';
+import { compact, plural } from '../../lib/format.js';
+import { t as tr } from '../../i18n/strings.js';
+
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+const subs = (n: number) => {
+  const s = compact(n, lang);
+  const k = plural(lang, n, s !== String(n));
+  return lang === 'ru' ? `${s} ${{ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчика' }[k]}` : `${s} ${k === 'one' ? 'subscriber' : 'subscribers'}`;
+};
+const rot = [-4, 3, -2, 5, -5, 2, -3, 4];
+const tint: Record<string, string> = { youtube: 'pink', telegram: 'blue', discord: 'purple', twitch: 'purple', github: 'ink', tiktok: 'ink', x: 'ink' };
+---
+<section class="so wrap" aria-labelledby="socials-title">
+  <header class="so__head">
+    <h1 id="socials-title" class="page-title display">{t('socials.title')}<Scribble name="chevrons" class="chev" /></h1>
+    <p class="so__sub hand">{t('deco.shortcuts')} <Scribble name="arrow-down" class="so__arrow" /></p>
+  </header>
+
+  <RetroWindow title={'C:\\flyo\\desktop'} bar="blue" class="so__win">
+    <div class="so__desk">
+      <ul class="so__grid" data-reveal-group="up">
+        {socials.map((s, i) => (
+          <li class={`so__item so__item--${i}`} style={`--r:${rot[i % rot.length]}deg;--enter-r:${rot[i % rot.length] * 2}deg`}>
+            <a class="sc sticker" href={s.url} target="_blank" rel="noopener noreferrer">
+              <span class={`sc__icon sc__icon--${tint[s.platform] ?? 'ink'}`}>
+                {s.channel?.avatar ? (
+                  <>
+                    <img class="avatar sc__avatar" src={s.channel.avatar} alt="" width="88" height="88" loading="lazy" referrerpolicy="no-referrer" data-initial={s.name[0].toUpperCase()} />
+                    <span class="sc__badge"><Icon name="youtube" size={18} /></span>
+                  </>
+                ) : (
+                  <Icon name={s.platform} size={46} />
+                )}
+              </span>
+              <span class="sc__label">
+                <span class="sc__name">{s.name}</span>
+                {s.channel && <span class="sc__meta">{s.channel.handle} · {subs(s.channel.subscribers)}</span>}
+                {!s.channel && <span class="sc__meta">{s.platform === 'youtube' ? 'YouTube' : new URL(s.url).hostname.replace('www.', '')}</span>}
+              </span>
+              {s.platform === 'twitch' && (
+                <span class="sc__live" data-twitch-live={site.twitchUser} hidden><i aria-hidden="true"></i>{t('live')}</span>
+              )}
+              <span class="sr-only">{t('newtab')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="so__deco" aria-hidden="true">
+        <Pixel name="cat" scale={5} class="so__cat" />
+        <Pixel name="bubble" scale={3} class="so__bubble" />
+        <span class="so__click hand">{t('deco.clickMe')}</span>
+        <Scribble name="arrow-loop" class="so__loop" />
+        <Pixel name="cursor" scale={3} class="so__cursor" />
+      </div>
+    </div>
+    <div class="so__status" aria-hidden="true">
+      <span>{socials.length} {lang === 'ru' ? 'объектов' : 'objects'}</span>
+      <span class="so__clock mono">flyo405.com</span>
+    </div>
+  </RetroWindow>
+</section>
+
+<style>
+  .so { padding-top: clamp(36px, 5vw, 64px); }
+  .so__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 30px; margin-bottom: 44px; }
+  .so__sub { display: flex; align-items: flex-start; gap: 6px; font-size: 32px; color: var(--paper-dirty); transform: rotate(-3deg); margin-bottom: 10px; }
+  .so__arrow { width: 26px; color: var(--pink); transform: rotate(-24deg) translateY(12px); }
+
+  .so__win { transform: rotate(-0.4deg); }
+  .so__win :global(.win__body) { padding: 3px; }
+  .so__desk {
+    position: relative;
+    padding: clamp(28px, 4vw, 56px) clamp(18px, 4vw, 56px) clamp(80px, 9vw, 120px);
+    background-color: #1c1630;
+    background-image:
+      radial-gradient(ellipse at 80% 10%, rgb(149 102 219 / 0.45), transparent 55%),
+      radial-gradient(ellipse at 10% 100%, rgb(240 68 161 / 0.25), transparent 50%),
+      var(--tx-halftone),
+      var(--tx-noise-soft);
+    background-size: auto, auto, 4px 4px, 180px 180px;
+    border: 1px solid var(--ink);
+    box-shadow: inset 1px 1px 0 var(--os-lo);
+    overflow: hidden;
+  }
+  .so__grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(30px, 4vw, 54px) clamp(20px, 3vw, 40px); }
+  .so__item:nth-child(4n + 2) { translate: 0 22px; }
+  .so__item:nth-child(4n + 3) { translate: 0 -6px; }
+
+  .sc { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--ink); }
+  .sc__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(84px, 9vw, 116px);
+    aspect-ratio: 1;
+    border: 3px solid var(--ink);
+    outline: 4px solid var(--paper);
+    box-shadow: 6px 6px 0 rgb(0 0 0 / 0.55);
+    color: var(--white);
+    transition: transform 0.3s var(--ease-spring), background-color 0.15s ease;
+  }
+  .sc__icon--pink { background: var(--pink); color: var(--ink); }
+  .sc__icon--blue { background: var(--blue); color: var(--ink); }
+  .sc__icon--purple { background: var(--purple); color: var(--ink); }
+  .sc__icon--ink { background: var(--ink); }
+  .sc__avatar { width: 100%; height: 100%; border-radius: 0; border: 0; box-shadow: none; filter: grayscale(0.2) contrast(1.05); }
+  .sc__badge { position: absolute; right: -12px; bottom: -10px; display: grid; place-items: center; width: 34px; height: 34px; background: var(--pink); color: var(--ink); border: 2px solid var(--ink); transform: rotate(8deg); }
+  .sc__label {
+    display: grid;
+    gap: 2px;
+    max-width: 100%;
+    padding: 6px 12px 7px;
+    background: var(--paper);
+    background-image: var(--tx-fibers), var(--tx-grain-dark);
+    background-blend-mode: multiply;
+    box-shadow: 2px 3px 0 rgb(0 0 0 / 0.5);
+  }
+  .sc__name { font-family: var(--f-display); font-weight: 800; font-style: italic; font-size: 22px; line-height: 1; }
+  .sc__meta { font-size: 12px; color: #4d4848; overflow-wrap: anywhere; }
+  .sc__live { position: absolute; top: -12px; right: 14%; display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; background: var(--pink); color: var(--ink); font: 7px/1 var(--f-pixel); text-transform: uppercase; transform: rotate(6deg); box-shadow: 2px 2px 0 var(--ink); }
+  .sc__live i { width: 6px; height: 6px; background: var(--ink); }
+  .sc:hover .sc__icon, .sc:focus-visible .sc__icon { transform: translateY(-4px) rotate(-3deg); }
+  .sc:hover .sc__label { background-color: var(--pink); }
+  .sc:focus-visible { outline: none; }
+  .sc:focus-visible .sc__label { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+  .so__deco { position: absolute; inset: 0; pointer-events: none; }
+  :global(.so__cat) { position: absolute; right: 4%; bottom: 14px; }
+  :global(.so__bubble) { position: absolute; right: 9%; bottom: 74px; transform: rotate(-6deg); }
+  .so__click { position: absolute; left: 6%; bottom: 26px; color: var(--pink); font-size: 34px; transform: rotate(-6deg); }
+  .so__loop { position: absolute; left: 14%; bottom: 20px; width: 120px; color: var(--pink); }
+  :global(.so__cursor) { position: absolute; left: 27%; bottom: 46px; filter: drop-shadow(2px 2px 0 rgb(0 0 0 / 0.5)); }
+  .so__status { display: flex; justify-content: space-between; padding: 5px 8px 2px; font-size: 12px; }
+  .so__status span { padding: 2px 8px; border: 1px solid var(--os-lo); box-shadow: inset 1px 1px 0 var(--os-lo), inset -1px -1px 0 var(--os-hi); }
+
+  @media (max-width: 1000px) { .so__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .so__item:nth-child(n) { translate: none; } }
+  @media (max-width: 640px) {
+    .so__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; }
+    .so__item:nth-child(even) { translate: 0 14px; }
+    .sc__name { font-size: 19px; }
+    :global(.so__bubble), .so__loop, :global(.so__cursor) { display: none; }
+  }
+</style>

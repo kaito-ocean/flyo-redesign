@@ -1,0 +1,29 @@
+---
+// Irregular paper container. Variants: light | grey | dark | purple | news
+import { torn } from '../../lib/torn.js';
+interface Props {
+  variant?: 'light' | 'grey' | 'dark' | 'purple' | 'news';
+  seed?: string | number;
+  depth?: number;
+  edges?: string;
+  rotate?: number;
+  lift?: boolean;
+  as?: string;
+  class?: string;
+  innerClass?: string;
+  style?: string;
+  [key: string]: any;
+}
+const { variant = 'light', seed = 'paper', depth = 10, edges = 'trbl', rotate = 0, lift = true, as: Tag = 'div', class: cls = '', innerClass = '', style = '', ...rest } = Astro.props;
+const v = { light: '', grey: 'paper--grey', dark: 'paper--dark', purple: 'paper--purple', news: 'paper--news' }[variant];
+const clip = torn(seed, { depth, edges });
+---
+<Tag class:list={['torn', lift && 'lift', cls]} style={`--rot:${rotate}deg;${style}`} {...rest}>
+  <div class:list={['torn__sheet paper', v, innerClass]} style={`clip-path:${clip}`}>
+    <slot />
+  </div>
+</Tag>
+<style>
+  .torn { position: relative; transform: rotate(var(--rot)); }
+  .torn__sheet { height: 100%; }
+</style>

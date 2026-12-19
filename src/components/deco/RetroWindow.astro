@@ -1,0 +1,30 @@
+---
+// Windows 98/XP style dialog frame. Purely presentational: controls render as inert
+// unless the slot provides real buttons. `closable` adds a working close button that
+// hides the window (data-win-close is wired in the base layout script).
+interface Props { title: string; bar?: 'grey' | 'blue' | 'pink'; icon?: boolean; closable?: boolean; closeLabel?: string; class?: string; style?: string; as?: string; [k: string]: any }
+const { title, bar = 'grey', icon = true, closable = false, closeLabel = 'Close', class: cls = '', style = '', as: Tag = 'div', ...rest } = Astro.props;
+---
+<Tag class:list={['win', cls]} style={style} {...rest}>
+  <div class:list={['win__bar', bar !== 'grey' && `win__bar--${bar}`]}>
+    {icon && (
+      <svg class="win__icon" viewBox="0 0 8 8" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true">
+        <path d="M0 0h8v8H0z" fill="#f5f3f1" /><path d="M1 1h6v1H1zM1 3h3v1H1zM1 5h5v1H1z" fill="#f044a1" /><path d="M5 3h2v1H5z" fill="#080808" />
+      </svg>
+    )}
+    <span class="win__title">{title}</span>
+    <slot name="controls">
+      <span class="win__ctl" aria-hidden="true"><svg viewBox="0 0 9 9"><path d="M1 7h6" stroke="currentColor" stroke-width="2" /></svg></span>
+      {closable ? (
+        <button type="button" class="win__ctl" data-win-close aria-label={closeLabel}><svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg></button>
+      ) : (
+        <span class="win__ctl" aria-hidden="true"><svg viewBox="0 0 9 9"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg></span>
+      )}
+    </slot>
+  </div>
+  <div class="win__body"><slot /></div>
+</Tag>
+<style>
+  .win__icon { flex: none; }
+  .win__body { padding: 10px 12px 12px; }
+</style>

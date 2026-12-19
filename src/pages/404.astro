@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Scribble from '../components/deco/Scribble.astro';
+import Pixel from '../components/deco/Pixel.astro';
+import RetroWindow from '../components/deco/RetroWindow.astro';
+import { STRINGS, path } from '../i18n/strings.js';
+const blocks = (['ru', 'en'] as const).map((l) => ({ l, s: STRINGS[l] }));
+---
+<Base lang="ru" page="404" intro={false}>
+  <section class="nf wrap">
+    <p class="nf__code display" aria-hidden="true">404</p>
+    <Scribble name="x" class="nf__x" />
+    <div class="nf__blocks" data-404-blocks>
+      {blocks.map(({ l, s }) => (
+        <RetroWindow title="error.exe" bar="pink" class="nf__win" data-404-lang={l} lang={l}>
+          <div class="nf__body">
+            <Pixel name="cat" scale={4} />
+            <div>
+              <p class="pixel nf__label">{s['404.code']}</p>
+              <h1 class="display nf__title">{s['404.title']}</h1>
+              <p class="nf__text">{s['404.text']}</p>
+            </div>
+          </div>
+          <div class="nf__actions">
+            <a class="btn btn--pink btn--sm" href={path(l)}>{s['404.home']}</a>
+            <a class="btn btn--sm" href={path(l, 'videos/')}>{s['404.videos']}</a>
+          </div>
+        </RetroWindow>
+      ))}
+    </div>
+  </section>
+  <script is:inline>
+    // Show the visitor's language first (remembered choice, else browser language).
+    (function () {
+      var pref = null;
+      try { pref = localStorage.getItem('lang'); } catch (e) {}
+      if (!pref) pref = /^ru\b/i.test(navigator.language || '') ? 'ru' : 'en';
+      var box = document.querySelector('[data-404-blocks]');
+      var first = box && box.querySelector('[data-404-lang="' + pref + '"]');
+      if (first) box.prepend(first);
+    })();
+  </script>
+</Base>
+<style>
+  .nf { position: relative; display: grid; justify-items: center; padding-top: 40px; }
+  .nf__code { font-size: clamp(140px, 24vw, 320px); color: transparent; -webkit-text-stroke: 3px var(--white); transform: rotate(-4deg); line-height: 0.85; }
+  .nf__x { position: absolute; top: 40px; width: min(40vw, 360px); color: var(--pink); }
+  .nf__blocks { display: grid; gap: 24px; width: min(100%, 560px); margin-top: -40px; position: relative; z-index: 2; }
+  .nf__win:nth-child(2) { transform: rotate(1.5deg); opacity: 0.9; }
+  .nf__win:first-child { transform: rotate(-1deg); }
+  .nf__body { display: flex; gap: 18px; align-items: center; }
+  .nf__label { font-size: 8px; color: #6b6565; }
+  .nf__title { font-size: 34px; margin: 6px 0; }
+  .nf__text { font-size: 15px; }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+</style>

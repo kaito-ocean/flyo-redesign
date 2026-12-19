@@ -1,0 +1,80 @@
+---
+// One video, printed on paper. The <a> keeps the original contract: href = YouTube watch URL,
+// data-video-id = opens the in-site player (falls back to YouTube without JS / with modifier keys).
+import Icon from './Icon.astro';
+import { torn } from '../lib/torn.js';
+import { t as tr } from '../i18n/strings.js';
+
+interface Props {
+  c: any; // card() from lib/catalog
+  lang: 'ru' | 'en';
+  heading?: 'h2' | 'h3';
+  no?: number | string; // printed issue number on the strip
+  tilt?: number;
+  note?: string; // pink handwritten note on hover
+  eager?: boolean;
+  sizes?: string;
+  size?: 'std' | 'lg' | 'sm';
+  showAuthor?: boolean;
+  tornEdges?: boolean;
+  class?: string;
+  style?: string;
+}
+const { c, lang, heading = 'h3', no, tilt = 0, note, eager = false, sizes = '(min-width: 1100px) 30vw, (min-width: 700px) 45vw, 92vw', size = 'std', showAuthor = c.portfolio, tornEdges = false, class: cls = '', style = '' } = Astro.props;
+const t = tr(lang);
+const H = heading;
+const clip = tornEdges ? torn(c.id, { depth: 6, edges: 'b', steps: 22 }) : null;
+---
+<article class:list={['vcard', `vcard--${size}`, cls]} style={`--tilt:${tilt}deg;${clip ? `--torn-card:${clip};` : ''}${style}`}>
+  {note && <span class="vcard__note" aria-hidden="true">{note}</span>}
+  <a class="vcard__link" href={c.url} data-video-id={c.id}>
+    <div class="vcard__frame" data-dur={c.seconds}>
+      <div class="vcard__media">
+        {c.hasThumb && (
+          <img
+            src={c.src}
+            srcset={c.srcset}
+            sizes={sizes}
+            alt=""
+            width="480"
+            height="270"
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
+            decoding="async"
+          />
+        )}
+        {c.seconds > 0 && !c.live && <span class="vcard__time" data-tc>{c.time}</span>}
+        <span class="vcard__play" aria-hidden="true"><span><Icon name="play" /></span></span>
+      </div>
+      <div class="vcard__strip" aria-hidden="true">
+        <span>{no != null ? <><span class="no">№{String(no).padStart(2, '0')}</span> · </> : null}{c.timecode}</span>
+        <span>{c.year}</span>
+      </div>
+    </div>
+    <H class="vcard__title">{c.title}</H>
+    <span class="sr-only">{c.durationLabel}</span>
+  </a>
+  <div class="vcard__meta">
+    {showAuthor && c.author ? (
+      <span class="vcard__author">
+        {c.author.avatar && <img class="avatar" src={c.author.avatar} alt="" width="22" height="22" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-initial={c.author.name?.[0]?.toUpperCase()} />}
+        <span><span class="for">{t('for')} </span><span class="ch">{c.author.name}</span></span>
+      </span>
+    ) : (
+      <span class="ch">{c.channel}</span>
+    )}
+    <span class="sep" aria-hidden="true">/</span>
+    <span>{c.viewsLabel}</span>
+    <span class="sep" aria-hidden="true">/</span>
+    <span>{c.portfolio ? c.year : c.ago}</span>
+  </div>
+</article>
+<style>
+  .vcard--lg .vcard__frame { padding: 10px 10px 0; }
+  .vcard--lg .vcard__title { font-size: clamp(24px, 2.6vw, 38px); -webkit-line-clamp: 3; }
+  .vcard--lg .vcard__time { font-size: 10px; padding: 6px 7px 5px; }
+  .vcard--sm .vcard__title { font-size: 16px; }
+  .vcard--sm .vcard__frame { padding: 5px 5px 0; }
+  .vcard--sm .vcard__strip { font-size: 6.5px; }
+  .for { color: var(--grey); }
+</style>

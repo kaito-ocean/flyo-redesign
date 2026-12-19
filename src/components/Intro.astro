@@ -1,0 +1,98 @@
+---
+// First-visit splash: FLYO stamps in, then flies onto the header logo. Skipped on repeat visits,
+// for reduced motion and for ?v= deep links (same rules as the live site). Replay: console `intro`.
+---
+<div class="intro" data-intro data-exit="650" aria-hidden="true">
+  <span class="intro__word" data-intro-word>flyo</span>
+  <span class="intro__scan"></span>
+</div>
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    var first = document.querySelector('[data-intro]');
+    if (!first) return;
+    var pristine = first.cloneNode(true);
+    var exitAt = Number(first.getAttribute('data-exit')) || 450;
+    var busy = false;
+    function play(el) {
+      busy = true;
+      var leaving = false;
+      var evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+      var finish = function () { d.classList.remove('intro'); busy = false; };
+      var exit = function () {
+        if (leaving) return;
+        leaving = true;
+        evs.forEach(function (e) { removeEventListener(e, exit, true); });
+        el.classList.add('is-exit');
+        var word = el.querySelector('[data-intro-word]');
+        var logo = document.querySelector('.site-header [data-logo-text]');
+        var DUR = 480, ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
+        if (!word.animate) return finish();
+        var a = word.getBoundingClientRect();
+        var b = logo ? logo.getBoundingClientRect() : null;
+        if (b && b.width > 0 && a.height > 0) {
+          var s = b.height / a.height;
+          var dx = b.left + b.width / 2 - (a.left + a.width / 2);
+          var dy = b.top + b.height / 2 - (a.top + a.height / 2);
+          word.animate(
+            [{ transform: 'translate(0px, 0px) translate(-50%, -50%) rotate(-6deg) scale(1)' },
+             { transform: 'translate(' + dx + 'px, ' + dy + 'px) translate(-50%, -50%) rotate(-5deg) scale(' + s + ')' }],
+            { duration: DUR, easing: ease, fill: 'forwards' }
+          );
+        } else {
+          word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: DUR, easing: ease, fill: 'forwards' });
+        }
+        el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: 'transparent' }], { duration: DUR * 0.8, delay: DUR * 0.15, easing: 'ease-in-out', fill: 'forwards' });
+        setTimeout(finish, DUR + 20);
+      };
+      evs.forEach(function (e) { addEventListener(e, exit, { capture: true, passive: true }); });
+      setTimeout(exit, exitAt);
+    }
+    window.flyoIntro = function () {
+      if (busy) return;
+      scrollTo(0, 0);
+      var fresh = pristine.cloneNode(true);
+      var cur = document.querySelector('[data-intro]');
+      if (cur) cur.replaceWith(fresh); else document.body.prepend(fresh);
+      d.classList.add('intro');
+      play(fresh);
+    };
+    if (d.classList.contains('intro')) {
+      try { sessionStorage.setItem('flyo-intro', '1'); } catch (e) {}
+      play(first);
+    }
+  })();
+</script>
+<style is:global>
+  .intro { display: none; }
+  html.intro .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: block;
+    background: var(--void);
+    background-image: var(--tx-noise-soft), var(--tx-grid);
+    background-size: 180px, 32px 32px, 32px 32px;
+  }
+  html.intro body { overflow: hidden; }
+  .intro__word {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(120px, 26vw, 360px);
+    line-height: 0.8;
+    letter-spacing: -0.035em;
+    color: var(--white);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.13em var(--ink);
+    filter: drop-shadow(5px 0 0 var(--paper)) drop-shadow(-5px 0 0 var(--paper)) drop-shadow(0 5px 0 var(--paper)) drop-shadow(0 -5px 0 var(--paper)) drop-shadow(10px 14px 0 var(--pink));
+    animation: stamp 0.42s var(--ease-spring) both;
+  }
+  .intro__scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px); pointer-events: none; }
+  @keyframes stamp { from { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(1.6); } }
+  .intro.is-exit .intro__word { animation: none; }
+</style>

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+import Pixel from './deco/Pixel.astro';
+import { t as tr } from '../i18n/strings.js';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+---
+<dialog id="search" class="sr" aria-label={t('search.label')} data-search>
+  <div class="sr__panel win" data-search-panel>
+    <div class="win__bar win__bar--pink">
+      <Icon name="search" size={12} />
+      <span class="win__title">find.exe - {t('search.label')}</span>
+      <button type="button" class="win__ctl" data-search-close aria-label={t('search.close')}>
+        <svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg>
+      </button>
+    </div>
+    <div class="sr__field">
+      <Icon name="search" size={20} />
+      <input
+        type="search"
+        data-search-input
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        aria-label={t('search.label')}
+        placeholder={t('search.placeholder')}
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+    <div class="sr__body" data-search-body>
+      <p class="sr__heading pixel" data-search-heading hidden></p>
+      <ul id="search-results" class="sr__list" role="listbox" aria-label={t('search.results')} data-search-results></ul>
+      <div class="sr__empty" data-search-empty hidden>
+        <Pixel name="cat" scale={4} />
+        <p class="display">{t('search.emptyTitle')}</p>
+        <p>{t('search.emptyText')}</p>
+      </div>
+      <p class="sr-only" data-search-status role="status"></p>
+    </div>
+    <div class="sr__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> {t('search.navigate')}</span>
+      <span><kbd>Enter</kbd> {t('search.watch')}</span>
+      <span><kbd>Esc</kbd> {t('search.closeHint')}</span>
+      <span class="sr__keys"><kbd>/</kbd> · <kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </div>
+  </div>
+</dialog>
+<style>
+  .sr { width: min(100% - 24px, 680px); max-width: none; margin: 8vh auto auto; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .sr::backdrop { background: rgb(8 8 8 / 0.78); backdrop-filter: blur(2px); }
+  .sr[open] .sr__panel { animation: sr-in 0.28s var(--ease-out); }
+  @keyframes sr-in { from { opacity: 0; transform: translateY(-8px) rotate(-0.5deg); } }
+  .sr__panel { box-shadow: inset 1px 1px 0 var(--os-hi), inset -1px -1px 0 var(--os-lo), 6px 6px 0 var(--pink); }
+  .sr__field { display: flex; align-items: center; gap: 10px; margin: 10px; padding: 0 12px; background: #fff; border: 1px solid var(--ink); box-shadow: inset 1px 1px 0 var(--os-lo); }
+  .sr__field input { flex: 1; min-width: 0; height: 50px; border: 0; outline: 0; background: none; color: var(--ink); font-size: 18px; font-weight: 600; }
+  .sr__field input::-webkit-search-cancel-button { display: none; }
+  .sr__field:focus-within { outline: 2px solid var(--pink); outline-offset: 2px; }
+  .sr__body { max-height: min(56vh, 520px); overflow: auto; margin: 0 10px; background: #fff; border: 1px solid var(--ink); box-shadow: inset 1px 1px 0 var(--os-lo); overscroll-behavior: contain; }
+  .sr__heading { padding: 12px 12px 6px; color: var(--grey); font-size: 8px; }
+  .sr__list :global(li) { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px; cursor: pointer; }
+  .sr__list :global(li[aria-selected='true']) { background: var(--pink); }
+  .sr__list :global(.sr-thumb) { position: relative; aspect-ratio: 16/9; background: var(--ink); border: 2px solid var(--ink); overflow: hidden; }
+  .sr__list :global(.sr-thumb img) { width: 100%; height: 100%; object-fit: cover; }
+  .sr__list :global(.sr-title) { font-weight: 650; font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sr__list :global(.sr-meta) { display: block; margin-top: 3px; color: #555; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr__list :global(li[aria-selected='true'] .sr-meta) { color: var(--ink); }
+  .sr__list :global(.sr-tag) { font: 7px/1 var(--f-pixel); text-transform: uppercase; }
+  .sr__empty { display: grid; justify-items: center; gap: 8px; padding: 34px 16px; text-align: center; color: var(--ink); }
+  .sr__empty .display { font-size: 30px; }
+  .sr__foot { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 12px 12px; font-size: 12px; color: #3d3a3a; }
+  .sr__foot kbd { margin-right: 2px; }
+  .sr__keys { margin-left: auto; }
+  @media (max-width: 600px) { .sr__foot { display: none; } .sr { margin-top: 12px; } .sr__list :global(li) { grid-template-columns: 96px minmax(0, 1fr); } }
+</style>

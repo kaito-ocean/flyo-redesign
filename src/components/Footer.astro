@@ -1,0 +1,156 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Pixel from './deco/Pixel.astro';
+import Scribble from './deco/Scribble.astro';
+import { t as tr, path, altLang } from '../i18n/strings.js';
+import { socials } from '../lib/socials.js';
+import { torn } from '../lib/torn.js';
+
+interface Props { lang: 'ru' | 'en'; slug: string }
+const { lang, slug } = Astro.props;
+const t = tr(lang);
+const other = altLang(lang);
+// banner photo: flyo's own Cache thumbnail, printed as a duotone on purple paper
+const bannerImg = 'https://i.ytimg.com/vi/Gl-H6N_Ni8E/maxresdefault.jpg';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="ft__banner wrap" aria-hidden="true">
+    <div class="ft__paper lift">
+      <div class="ft__sheet paper paper--purple" style={`clip-path:${torn('footer-banner', { depth: 16, steps: 34 })}`}>
+        <img class="ft__photo" src={bannerImg} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <div class="ft__globe"></div>
+        <Logo lang={lang} size="banner" link={false} class="ft__logo" />
+        <Scribble name="star-outline" class="ft__star" />
+        <Scribble name="sparkle" class="ft__spark" />
+        <p class="ft__tuned hand">{t('deco.stayTuned')} <Scribble name="smiley" class="ft__smile" /></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft__bar wrap">
+    <div class="ft__brand">
+      <Logo lang={lang} size="footer" />
+      <p class="ft__copy pixel">© 2022–{year} flyo</p>
+    </div>
+    <ul class="ft__socials">
+      {socials.map((s, i) => (
+        <li style={`--r:${[-6, 4, -3, 5, -5, 3, -4, 6][i % 8]}deg`}>
+          <a class="sticker" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} ${t('newtab')}`} title={s.label}>
+            <Icon name={s.platform} size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="ft__right">
+      <div class="ft__lang" role="group" aria-label={t('nav.language')}>
+        <span aria-current="true">{lang.toUpperCase()}</span>
+        <a href={path(other, slug)} data-lang-switch={other} lang={other} aria-label={t('nav.switch')}>{other.toUpperCase()}</a>
+      </div>
+      <div class="ft__px" aria-hidden="true">
+        <Pixel name="heart" scale={3} />
+        <Pixel name="floppy" scale={3} />
+        <Pixel name="cursor" scale={2} />
+      </div>
+    </div>
+  </div>
+  <div class="ft__edge" aria-hidden="true"></div>
+</footer>
+
+<style>
+  .ft { margin-top: var(--section); position: relative; }
+  .ft__banner { position: relative; }
+  .ft__paper { transform: rotate(-0.6deg); }
+  .ft__sheet {
+    position: relative;
+    height: clamp(150px, 15vw, 210px);
+    overflow: hidden;
+    background-image: var(--tx-halftone), var(--tx-fibers), var(--tx-grain-dark);
+    background-size: 4px 4px, 300px 300px, 240px 240px;
+  }
+  .ft__photo {
+    position: absolute;
+    right: -4%;
+    top: -18%;
+    width: 52%;
+    height: 150%;
+    object-fit: cover;
+    object-position: 18% 40%;
+    filter: grayscale(1) contrast(1.5) brightness(0.9);
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(90deg, transparent, #000 34%);
+  }
+  .ft__globe {
+    position: absolute;
+    left: 32%;
+    top: -30%;
+    width: 300px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgb(8 8 8 / 0.28);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 28px, rgb(8 8 8 / 0.2) 28px 29.5px),
+      repeating-radial-gradient(ellipse 50% 100% at 50% 50%, transparent 0 36px, rgb(8 8 8 / 0.2) 36px 37.5px);
+    mask-image: radial-gradient(circle, #000 69%, transparent 70%);
+  }
+  .ft__logo { position: absolute; left: 5%; top: 50%; translate: 0 -55%; }
+  .ft__star { position: absolute; left: 38%; top: 22%; width: 70px; color: var(--pink); transform: rotate(-14deg); }
+  .ft__spark { position: absolute; left: 3%; top: 14%; width: 26px; color: var(--white); }
+  .ft__tuned {
+    position: absolute;
+    left: 46%;
+    bottom: 22%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(30px, 3.4vw, 46px);
+    color: var(--ink);
+    transform: rotate(-4deg);
+  }
+  .ft__smile { width: 0.9em; }
+
+  .ft__bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 28px;
+    padding-block: 44px 48px;
+  }
+  .ft__brand { display: flex; align-items: center; gap: 22px; }
+  .ft__copy { color: var(--grey); font-size: 8px; }
+  .ft__socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .ft__socials a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    outline: 2px solid var(--paper);
+  }
+  .ft__socials a:hover { background: var(--pink); }
+  .ft__right { display: flex; align-items: center; gap: 18px; }
+  .ft__lang { display: flex; border: 1px solid var(--white); font: 9px/1 var(--f-pixel); }
+  .ft__lang > * { display: grid; place-items: center; height: 36px; padding: 0 10px; }
+  .ft__lang span { background: var(--white); color: var(--ink); }
+  .ft__lang a:hover { background: var(--pink); color: var(--ink); }
+  .ft__px { display: flex; align-items: flex-end; gap: 10px; }
+  .ft__edge {
+    height: 22px;
+    background: var(--paper-dirty);
+    background-image: var(--tx-fibers), var(--tx-grain-dark);
+    background-blend-mode: multiply;
+    clip-path: polygon(0 60%, 4% 30%, 9% 55%, 15% 20%, 22% 50%, 28% 35%, 35% 65%, 41% 25%, 48% 55%, 55% 30%, 62% 60%, 68% 20%, 75% 50%, 82% 30%, 88% 55%, 94% 25%, 100% 45%, 100% 100%, 0 100%);
+  }
+
+  @media (max-width: 900px) {
+    .ft__bar { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .ft__brand { flex-direction: column; gap: 14px; }
+    .ft__photo { width: 70%; }
+    .ft__globe, .ft__star { display: none; }
+    .ft__tuned { left: auto; right: 6%; bottom: 10%; }
+    .ft__logo { top: 38%; }
+  }
+</style>

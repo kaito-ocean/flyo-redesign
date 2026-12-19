@@ -1,0 +1,59 @@
+---
+// Hand-drawn marker/graffiti marks. All original SVG, colour = currentColor.
+// Decorative only: always aria-hidden.
+interface Props { name: string; class?: string; style?: string; width?: number; rough?: boolean; stretch?: boolean }
+const { name, class: cls = '', style = '', width, rough = true, stretch = false } = Astro.props;
+
+const S = {
+  arrow: { vb: '0 0 120 70', d: ['M6 56c18-20 44-34 92-30', 'M82 10l18 16-20 14'] },
+  'arrow-down': { vb: '0 0 70 120', d: ['M40 6c-22 18-26 48-14 92', 'M12 86l14 18 16-18'] },
+  'arrow-loop': { vb: '0 0 150 90', d: ['M6 70c20-6 34-20 34-38 0-16-16-22-24-10-10 16 12 34 40 34 30 0 56-12 82-34', 'M118 10l20 12-14 18'] },
+  'arrow-short': { vb: '0 0 60 40', d: ['M4 22c14-2 30-2 48-3', 'M38 8l14 11-14 12'] },
+  chevrons: { vb: '0 0 76 100', d: ['M8 12l26 38-26 38', 'M40 12l26 38-26 38'] },
+  'star-outline': {
+    vb: '0 0 100 100',
+    d: ['M50 6l12 30 33 2-26 21 9 33-28-19-29 18 10-33-25-21 33-1z', 'M52 10l10 27 31 3-23 20'],
+  },
+  'star-graffiti': {
+    vb: '0 0 140 140',
+    d: ['M70 8c4 18 10 34 18 46 16 2 32 2 46 6-14 10-26 20-36 30 4 16 8 30 8 44-14-8-26-16-36-24-12 10-26 18-40 24 4-14 10-30 14-44-12-10-24-18-36-28 16-4 32-6 46-6 8-14 12-30 16-48z', 'M70 34c2 10 6 18 10 24'],
+  },
+  sparkle: { vb: '0 0 40 40', fill: true, d: ['M20 0c1.6 9.4 6.4 15.6 20 20-13.6 4.4-18.4 10.6-20 20-1.6-9.4-6.4-15.6-20-20 13.6-4.4 18.4-10.6 20-20z'] },
+  cross: { vb: '0 0 40 40', d: ['M20 4v32', 'M4 20h32'] },
+  x: { vb: '0 0 40 40', d: ['M6 8l28 26', 'M32 6L8 34'] },
+  underline: { vb: '0 0 240 24', d: ['M4 16c40-8 90-10 140-8 30 1 60 2 92-4'] },
+  'underline-double': { vb: '0 0 240 30', d: ['M4 12c50-6 110-8 230-4', 'M14 24c60-5 120-6 200-3'] },
+  circle: { vb: '0 0 200 100', d: ['M120 8C60 2 10 22 8 50s50 44 104 42 84-20 80-46S150 6 88 12'] },
+  smiley: { vb: '0 0 60 60', d: ['M30 4c16 0 26 12 26 26S44 56 30 56 4 44 4 30 14 4 32 4', 'M21 22v6', 'M39 22v6', 'M18 37c6 9 18 9 24 0'] },
+  crown: { vb: '0 0 100 70', d: ['M8 60L4 14l24 22L48 6l18 30 26-22-6 46c-26 4-52 4-78 0z'] },
+  swoosh: { vb: '0 0 400 60', d: ['M6 50C90 20 220 8 394 10', 'M40 46c90-22 200-28 300-26'] },
+  zigzag: { vb: '0 0 120 30', d: ['M4 22l12-14 12 14 12-14 12 14 12-14 12 14 12-14 12 14 12-14'] },
+  heart: { vb: '0 0 60 56', d: ['M30 50C12 38 4 28 6 16 8 6 22 2 30 14 38 2 52 6 54 16c2 12-6 22-24 34z'] },
+  'quote-mark': { vb: '0 0 60 40', d: ['M8 36c0-14 4-24 16-30', 'M34 36c0-14 4-24 16-30'] },
+  scratch: { vb: '0 0 200 40', d: ['M4 30c30-4 60-16 100-20', 'M30 36c40-6 90-20 160-26', 'M60 20c20-2 40-6 70-8'] },
+};
+const s = S[name as keyof typeof S];
+if (!s) throw new Error(`Unknown scribble: ${name}`);
+const fill = 'fill' in s && s.fill;
+---
+<svg
+  class:list={['scribble', `scribble--${name}`, cls]}
+  viewBox={s.vb}
+  width={width}
+  preserveAspectRatio={stretch ? 'none' : undefined}
+  vector-effect="non-scaling-stroke"
+  style={style}
+  aria-hidden="true"
+  focusable="false"
+  fill={fill ? 'currentColor' : 'none'}
+  stroke={fill ? 'none' : 'currentColor'}
+  stroke-width="5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  filter={rough ? 'url(#rough)' : undefined}
+>
+  {s.d.map((d) => <path d={d} />)}
+</svg>
+<style>
+  .scribble { overflow: visible; pointer-events: none; }
+</style>

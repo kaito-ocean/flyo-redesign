@@ -1,0 +1,181 @@
+---
+// In-site player. Markup hooks (data-player-*) are the same as on the live site; behaviour is in
+// scripts/player.js. Visual: a Winamp / Windows Media Player hybrid window.
+import Icon from './Icon.astro';
+import Pixel from './deco/Pixel.astro';
+import { t as tr } from '../i18n/strings.js';
+import { site } from '../lib/catalog.js';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+---
+<dialog id="player" class="pl" data-player data-contact={site.contact} data-main-sub={site.mainSubscribe} aria-labelledby="player-title">
+  <div class="pl__panel" data-player-panel>
+    <div class="pl__bar">
+      <span class="pl__led" aria-hidden="true"></span>
+      <span class="pl__name pixel">flyo media player</span>
+      <span class="pl__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="win__ctl pl__close" data-player-close aria-label={t('player.close')}>
+        <svg viewBox="0 0 9 9" aria-hidden="true"><path d="M1.5 1.5l6 6M7.5 1.5l-6 6" stroke="currentColor" stroke-width="1.8" /></svg>
+      </button>
+    </div>
+
+    <div class="pl__body">
+      <div class="pl__main">
+        <div class="pl__screen">
+          <div class="pl__glow" data-player-glow></div>
+          <div class="pl__frame" data-player-frame></div>
+        </div>
+        <div class="pl__lcd">
+          <p class="pl__credit pixel" data-player-credit hidden></p>
+          <h2 id="player-title" class="pl__title" data-player-title>{t('player.label')}</h2>
+          <p class="pl__meta" data-player-meta></p>
+        </div>
+        <div class="pl__actions">
+          <a class="btn btn--pink btn--sm" data-player-order href={site.contact} target="_blank" rel="noopener noreferrer" hidden>
+            {t('orderEdit')}<span class="sr-only">{t('newtab')}</span>
+          </a>
+          <a class="btn btn--sm btn--pink" data-player-subscribe href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+            <Icon name="youtube" size={16} /><span data-player-subscribe-label>{t('hero.subscribe')}</span><span class="sr-only">{t('newtab')}</span>
+          </a>
+          <a class="btn btn--sm btn--ghost" data-player-youtube href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+            {t('hero.youtube')}<Icon name="arrow-ne" size={14} /><span class="sr-only">{t('newtab')}</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="pl__next" data-player-next hidden aria-labelledby="player-next-title">
+        <h3 id="player-next-title" class="pl__nexth pixel">
+          <Pixel name="floppy" scale={2} /> {t('player.next')}
+        </h3>
+        <ul class="pl__list" data-player-next-list></ul>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .pl {
+    width: min(100% - 24px, 1180px);
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    overflow: visible;
+  }
+  .pl::backdrop { background: rgb(8 8 8 / 0.86); backdrop-filter: blur(3px) grayscale(0.6); }
+  .pl__panel {
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    background: #232222;
+    background-image: var(--tx-noise-soft);
+    background-size: 180px;
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #4d4a4a, inset -1px -1px 0 #0b0b0b, 6px 6px 0 rgb(240 68 161 / 0.6), 0 30px 80px rgb(0 0 0 / 0.7);
+    overscroll-behavior: contain;
+  }
+  .pl[open] .pl__panel { animation: pl-in 0.32s var(--ease-out); }
+  @keyframes pl-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+  .pl__bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 6px 0 10px;
+    background: linear-gradient(180deg, #3b3939, #1d1c1c);
+    border-bottom: 1px solid #000;
+  }
+  .pl__led { width: 8px; height: 8px; background: var(--pink); box-shadow: 0 0 8px var(--pink); }
+  .pl__name { flex: 1; font-size: 8px; color: #cfcac6; text-transform: lowercase; }
+  .pl__eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .pl__eq i { width: 3px; background: var(--pink); height: 30%; animation: eq 0.9s ease-in-out infinite alternate; }
+  .pl__eq i:nth-child(2) { animation-delay: -0.3s; }
+  .pl__eq i:nth-child(3) { animation-delay: -0.6s; background: var(--purple); }
+  .pl__eq i:nth-child(4) { animation-delay: -0.15s; }
+  .pl__eq i:nth-child(5) { animation-delay: -0.45s; background: var(--blue); }
+  @keyframes eq { to { height: 100%; } }
+  .pl__close { width: 26px; height: 22px; }
+  .pl__close svg { width: 10px; height: 10px; }
+
+  .pl__body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 14px; padding: 14px; }
+  .pl__screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border: 1px solid #000;
+    box-shadow: inset 0 0 0 3px #111, 0 0 0 1px #4d4a4a;
+    overflow: hidden;
+  }
+  .pl__glow {
+    position: absolute;
+    inset: -20%;
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px) saturate(1.4);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .pl__glow:global(.is-on) { opacity: 0.5; }
+  .pl__frame { position: relative; z-index: 1; width: 100%; height: 100%; }
+  .pl__frame :global(iframe) { width: 100%; height: 100%; border: 0; }
+
+  .pl__lcd {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #0c0c0c;
+    border: 1px solid #000;
+    box-shadow: inset 0 0 0 1px #2e2c2c, inset 0 0 22px rgb(240 68 161 / 0.08);
+    background-image: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+  }
+  .pl__credit { color: var(--pink); font-size: 8px; margin-bottom: 8px; }
+  .pl__title {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  .pl__meta { margin-top: 6px; color: var(--grey); font-size: 14px; }
+  .pl__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  .pl__next { min-width: 0; padding: 10px; background: #161515; border: 1px solid #000; box-shadow: inset 0 0 0 1px #2e2c2c; align-self: start; }
+  .pl__nexth { display: flex; align-items: center; gap: 8px; font-size: 9px; color: var(--paper); margin-bottom: 10px; }
+  .pl__list { display: grid; gap: 4px; counter-reset: n; }
+  .pl__list :global(li) { counter-increment: n; }
+  .pl__list :global(a) {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 6px;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .pl__list :global(a:hover), .pl__list :global(a:focus-visible) { background: #262424; border-color: var(--pink); outline: none; }
+  .pl__list :global(.next-frame) { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border: 2px solid var(--paper); }
+  .pl__list :global(.next-frame img) { width: 100%; height: 100%; object-fit: cover; }
+  .pl__list :global(.next-tc) { position: absolute; right: 3px; bottom: 3px; padding: 2px 3px; background: #000; font: 6.5px/1 var(--f-pixel); }
+  .pl__list :global(.next-title) {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pl__list :global(.next-title)::before { content: counter(n, decimal-leading-zero) '. '; color: var(--pink); font: 8px/1 var(--f-pixel); }
+
+  @media (max-width: 860px) {
+    .pl { width: 100%; max-height: 100dvh; margin: 0; height: 100%; }
+    .pl__panel { max-height: 100dvh; height: 100%; box-shadow: none; }
+    .pl__body { grid-template-columns: 1fr; padding: 10px; }
+    .pl__screen { margin-inline: -10px; border-left: 0; border-right: 0; }
+  }
+</style>

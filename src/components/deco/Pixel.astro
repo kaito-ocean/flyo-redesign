@@ -1,0 +1,264 @@
+---
+// Original pixel-art stickers drawn as character grids, rendered as crisp SVG.
+// Palette is the site palette only.
+interface Props { name: string; scale?: number; class?: string; style?: string; label?: string }
+const { name, scale = 4, class: cls = '', style = '', label } = Astro.props;
+
+const C: Record<string, string> = {
+  k: '#080808', w: '#ffffff', l: '#c5c0bd', g: '#858080', d: '#3a3737', c: '#191919',
+  p: '#f044a1', q: '#ff8fcb', u: '#9566db', v: '#c4a6f2', b: '#6598d7',
+};
+
+const SPRITES: Record<string, string[]> = {
+  smiley: [
+    '....kkkkk....',
+    '..kkwwwwwkk..',
+    '.kwwwwwwwwwk.',
+    '.kwwwwwwwwwk.',
+    'kwwwkwwwkwwwk',
+    'kwwwkwwwkwwwk',
+    'kwwwwwwwwwwwk',
+    'kwwwwwwwwwwwk',
+    'kwwkwwwwwkwwk',
+    '.kwwkkkkkwwk.',
+    '.kwwwwwwwwwk.',
+    '..kkwwwwwkk..',
+    '....kkkkk....',
+  ],
+  heart: [
+    '.kkk...kkk.',
+    'kpwpk.kpppk',
+    'kwppkkkpppk',
+    'kpppppppppk',
+    'kpppppppppk',
+    '.kpppppppk.',
+    '..kpppppk..',
+    '...kpppk...',
+    '....kpk....',
+    '.....k.....',
+  ],
+  cursor: [
+    'k...........',
+    'kk..........',
+    'kwk.........',
+    'kwwk........',
+    'kwwwk.......',
+    'kwwwwk......',
+    'kwwwwwk.....',
+    'kwwwwwwk....',
+    'kwwwwwwwk...',
+    'kwwwwwwwwk..',
+    'kwwwwwwwwwk.',
+    'kwwwwwwkkkkk',
+    'kwwwkwwk....',
+    'kwwk.kwwk...',
+    'kwk..kwwk...',
+    'kk....kwwk..',
+    'k.....kwwk..',
+    '.......kk...',
+  ],
+  hand: [
+    '....kk.......',
+    '...kwwk......',
+    '...kwwk......',
+    '...kwwk......',
+    '...kwwkkk....',
+    '...kwwkwwkkk.',
+    '.kkkwwkwwkwwk',
+    'kwwkwwwwwkwwk',
+    'kwwkwwwwwwwwk',
+    '.kwwwwwwwwwwk',
+    '.kwwwwwwwwwwk',
+    '..kwwwwwwwwk.',
+    '..kwwwwwwwwk.',
+    '...kwwwwwwk..',
+    '...kkkkkkkk..',
+  ],
+  star: [
+    '.....k.....',
+    '....kpk....',
+    '....kpk....',
+    'kkkkkpkkkkk',
+    'kpppppppppk',
+    '.kpppwpppk.',
+    '..kpppppk..',
+    '..kppkppk..',
+    '.kppk.kppk.',
+    '.kpk...kpk.',
+    '.kk.....kk.',
+  ],
+  cat: [
+    '..k.......k.....',
+    '.kwk.....kwk....',
+    '.kqwk...kwqk....',
+    '.kwwwkkkwwwk....',
+    'kwwwwwwwwwwwk...',
+    'kwwkkwwwkkwwk...',
+    'kwwkbwwwkbwwk...',
+    'kwwwwwqwwwwwk...',
+    'kwlwwkwkwwlwk...',
+    '.kwwwwwwwwwk....',
+    '..kwwgwwgwwk.kk.',
+    '.kwwwgwwgwwwkwwk',
+    '.kwgwwwwwwgwkwk.',
+    '.kwwwwwwwwwwwwk.',
+    '.kwwkwwwwkwwwk..',
+    '..kk.kkkk.kkk...',
+  ],
+  soldier: [
+    '...kkkkk..........',
+    '..kgggggk.........',
+    '.kggdgggggk.......',
+    '.kkkkkkkkkk.......',
+    '..klkbbbbk........',
+    '..kllllllk........',
+    '...kkkkkk.........',
+    '..kdddddddk.......',
+    '.kdddgddddkkkkkkkk',
+    'kddddgdddkkgkkkkk.',
+    'kdgdddddkllkk.k...',
+    'kddddddddkkk......',
+    '.kddddddk.........',
+    '.kddkkddk.........',
+    '.kddk.kddk........',
+    '.kkkk.kkkk........',
+  ],
+  bubble: [
+    '.kkkkkkkkkkkkkkkk.',
+    'kuuuuuuuuuuuuuuuuk',
+    'kuuuuuuuuuuuuuuuuk',
+    'kuuuuwuuwwwwuuuuuk',
+    'kuuuwuuuuuuwuuuuuk',
+    'kuuwuuuuuwwwuuuuuk',
+    'kuuuwuuuuuuwuuuuuk',
+    'kuuuuwuuwwwwuuuuuk',
+    'kuuuuuuuuuuuuuuuuk',
+    '.kkkkkkuukkkkkkkk.',
+    '......kuk.........',
+    '......kk..........',
+  ],
+  pad: [
+    '..kkkkkkkkkkkk..',
+    '.kllllllllllllk.',
+    'kllkkllllllpllk',
+    'klkkkkllllpllpk.',
+    'kllkklllllllplk.',
+    'kllllllkklllllk.',
+    'kllllkkllkkllllk',
+    '.kkkk......kkkk.',
+  ],
+  floppy: [
+    'kkkkkkkkkkkk',
+    'kuukllllkuuk',
+    'kuukllkllkuk',
+    'kuukllllkuuk',
+    'kuukkkkkkuuk',
+    'kuuuuuuuuuuk',
+    'kuwwwwwwwwuk',
+    'kuwkkkkkkwuk',
+    'kuwwwwwwwwuk',
+    'kuwkkkkkwwuk',
+    'kuwwwwwwwwuk',
+    'kkkkkkkkkkkk',
+  ],
+  cpu: [
+    '.k.k.k.k.k.',
+    'kkkkkkkkkkk',
+    '.kllllllk..',
+    'kkldddddlkk',
+    '.kldppddlk.',
+    'kkldpddlkk.',
+    '.klddddlk..',
+    'kklllllllkk',
+    '.kkkkkkkkk.',
+    '.k.k.k.k.k.',
+  ],
+  ram: [
+    'kkkkkkkkkkkkkk',
+    'kgkkgkkgkkgkgk',
+    'kgkkgkkgkkgkgk',
+    'kuuuuuuuuuuuuk',
+    'kuwwuuwwuuwwuk',
+    'kuuuuuuuuuuuuk',
+    'kkpkpkpkpkpkpk',
+  ],
+  gpu: [
+    'kkkkkkkkkkkkkk',
+    'kddddddddddddk',
+    'kdkkkkdkkkkddk',
+    'kdklgkdklgkddk',
+    'kdkgbkdkgbkddk',
+    'kdkkkkdkkkkddk',
+    'kddddddddddddk',
+    'kkkkkkkkkkkkkk',
+    '..kpkpkpkpk...',
+  ],
+  mouse: [
+    '...kkkkk...',
+    '..kwwkwwk..',
+    '.kwwwkwwwk.',
+    '.kwwwpwwwk.',
+    '.kkkkkkkkk.',
+    '.kwwwwwwwk.',
+    '.kwwwwwwwk.',
+    '.kwwwwwwwk.',
+    '..kwwwwwk..',
+    '...kkkkk...',
+  ],
+  keyboard: [
+    'kkkkkkkkkkkkkkkk',
+    'kwkwkwkwkwkwkwkk',
+    'kkkkkkkkkkkkkkkk',
+    'kkwkwkwkwkwkwkpk',
+    'kkkkkkkkkkkkkkkk',
+    'kwkkwwwwwwwwkwkk',
+    'kkkkkkkkkkkkkkkk',
+  ],
+  headphones: [
+    '...kkkkkk...',
+    '..kggggggk..',
+    '.kgk....kgk.',
+    'kgk......kgk',
+    'kgk......kgk',
+    'kpkk....kkpk',
+    'kppk....kppk',
+    'kppk....kppk',
+    '.kk......kk.',
+  ],
+};
+
+const rows = SPRITES[name];
+if (!rows) throw new Error(`Unknown pixel sprite: ${name}`);
+const h = rows.length;
+const w = Math.max(...rows.map((r) => r.length));
+// merge horizontal runs -> far fewer nodes
+const rects: { x: number; y: number; w: number; c: string }[] = [];
+rows.forEach((row, y) => {
+  let x = 0;
+  while (x < row.length) {
+    const ch = row[x];
+    if (ch === '.' || !C[ch]) { x++; continue; }
+    let e = x;
+    while (row[e + 1] === ch) e++;
+    rects.push({ x, y, w: e - x + 1, c: C[ch] });
+    x = e + 1;
+  }
+});
+---
+<svg
+  class:list={['px', `px--${name}`, cls]}
+  viewBox={`0 0 ${w} ${h}`}
+  width={w * scale}
+  height={h * scale}
+  style={style}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.c} />)}
+</svg>
+<style>
+  .px { image-rendering: pixelated; overflow: visible; pointer-events: none; }
+</style>

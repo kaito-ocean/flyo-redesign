@@ -1,0 +1,567 @@
+{
+  "syncedAt": "2026-12-19T18:43:42.247Z",
+  "sourceVersion": "2026.12.19 18:17 UTC",
+  "contact": "https://t.me/flyoff405?direct",
+  "mainSubscribe": "https://www.youtube.com/@flyocs?sub_confirmation=1",
+  "twitchUser": "flyo405",
+  "links": {
+    "twitch": "https://www.twitch.tv/flyo405"
+  },
+  "heroId": "bSMzOsDhVoc",
+  "rows": {
+    "latest": [
+      "uKSXrNaDtFM",
+      "ceyhuCyTGFM",
+      "Nl96tdUR8ts",
+      "SeKspbqVzxU",
+      "Gl-H6N_Ni8E",
+      "l11aaNe39NY",
+      "M5OZJrib7XI",
+      "We_7_sX7FrI",
+      "_ipLljjaAXg",
+      "E_z8tDA9PXU",
+      "weTkj8XL1tk",
+      "nVuRHVO7rfc"
+    ],
+    "cat-edits": [
+      "_ipLljjaAXg",
+      "jNBIsNpz8WA",
+      "dLIeYm4kjlA",
+      "SeKspbqVzxU",
+      "NvVbZ80rfL4"
+    ],
+    "portfolio": [
+      "-n-2UwPotGo",
+      "uk-TQ99mnN0",
+      "rPiNTKJjPWI",
+      "iC5Bw-xXhH4",
+      "EaF1SGcmKLQ",
+      "UH5pv1ikBws"
+    ]
+  },
+  "videos": {
+    "pageSize": 24,
+    "hideShorts": true,
+    "categories": [
+      "",
+      "edits"
+    ],
+    "channels": [
+      "flyocs",
+      "flyo405"
+    ],
+    "flags": [
+      {
+        "id": "NvVbZ80rfL4",
+        "ch": "flyocs",
+        "cats": [
+          "edits"
+        ],
+        "own": false,
+        "short": false
+      },
+      {
+        "id": "dLIeYm4kjlA",
+        "ch": "flyocs",
+        "cats": [
+          "edits"
+        ],
+        "own": false,
+        "short": false
+      },
+      {
+        "id": "jNBIsNpz8WA",
+        "ch": "flyocs",
+        "cats": [
+          "edits"
+        ],
+        "own": false,
+        "short": false
+      },
+      {
+        "id": "bSMzOsDhVoc",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "uKSXrNaDtFM",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "ceyhuCyTGFM",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "Nl96tdUR8ts",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "SeKspbqVzxU",
+        "ch": "flyocs",
+        "cats": [
+          "edits"
+        ],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "Gl-H6N_Ni8E",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "l11aaNe39NY",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "M5OZJrib7XI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "We_7_sX7FrI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "_ipLljjaAXg",
+        "ch": "flyocs",
+        "cats": [
+          "edits"
+        ],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "E_z8tDA9PXU",
+        "ch": "flyocs",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "weTkj8XL1tk",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "nVuRHVO7rfc",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "eLJpMLLNCK0",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "BSnj37wZWrU",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "lSxAqkaIGdk",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "vtgGyKLy3AU",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "BA8xGyKa-Q4",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "TWRqmk7GqR0",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "-NXzo6kdrVI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "K_idtIzK1aM",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "zbzgrpEZcs4",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "SDc4Qf-hF4s",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "nQovX2WkdAs",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "pqVGOFQYELY",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "OmgSyxcsJ40",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "zd-cG9g_2_c",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "8zXbL5y8jaI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "PgxKBZd3n7M",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "7CEn9kvK2F8",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "hLhKsU-G7M0",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "xdU_RQ4YQdE",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "DY-ZDdTAQ0o",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "Ktuf5TFzmqA",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "GdNm6nVEFt0",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "7g1RWew5pJU",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "A_h4h_XRasc",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "_rOQ3aXbNo4",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "ErE5VFk0YUM",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "AiuzlwKF-aQ",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "TjbCWwzVY7w",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "bD1ZwMLifPw",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "jvpZrOHSwPM",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "nI8-E_I3ccw",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "J8Hz1BPV8gQ",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "ZdOceRBcP5k",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "Qcxh_-Cb3DE",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "hjLz_5hZwnU",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "zJCmYoIj4lI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "QGuL81apr9k",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "XYyENrml9ik",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "neGfTSfjacI",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "lBGnZlq-YeM",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "iGQaGAicW0k",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": false
+      },
+      {
+        "id": "uKG94KE6Qak",
+        "ch": "flyo405",
+        "cats": [],
+        "own": true,
+        "short": true
+      }
+    ]
+  },
+  "workedWith": [
+    {
+      "name": "Aveo",
+      "url": "https://www.youtube.com/@aveocsgo",
+      "avatar": "https://yt3.ggpht.com/uvL6iKCcWPVYsueaLGcKFWoP66AzkXCTHmF9iRSM2Dg20XKJ11szDlH2JFZgQyypani5_As7bQ=s176-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "MADE IN CSGO",
+      "url": "https://www.youtube.com/@madeincs",
+      "avatar": "https://yt3.ggpht.com/Rq7CT3tHaZFfWY_vtGp_XRb8Vd3nT-pQdpC2JA4fz7Ja4Yt9KiCZ6yMni1-T7-t1rCgOXVzoqw=s176-c-k-c0x00ffffff-no-rj"
+    },
+    {
+      "name": "Logan Fletcher",
+      "url": "https://www.youtube.com/@loganfletcher",
+      "avatar": "https://yt3.ggpht.com/g7FDxnZ20wIZYIqqQd6BvNINvQMVf_0IMEqfwh5qEC74i8-6pWzJ_Y_y87Jds61tCwHSFSgq3A=s176-c-k-c0x00ffffff-no-rj"
+    }
+  ],
+  "channels": [
+    {
+      "name": "flyo",
+      "url": "https://www.youtube.com/@flyocs",
+      "handle": "@flyocs",
+      "subscribers": 638,
+      "videoCount": 8,
+      "avatar": "https://yt3.ggpht.com/vq1piZFN-XyCymP2Zh8YhtiuoLBbghxug0pKsRd3qLBYKnEldllNKroWXrSK81r2d1qg4exOfg=s176-c-k-c0x00ffffff-no-rj",
+      "subscribe": "https://www.youtube.com/@flyocs?sub_confirmation=1"
+    },
+    {
+      "name": "Flyo405",
+      "url": "https://www.youtube.com/@flyo405",
+      "handle": "@flyo405",
+      "subscribers": 13900,
+      "videoCount": 47,
+      "avatar": "https://yt3.ggpht.com/SoF1O8wODC7LV_yVTLeJ0346GEte_e42E8QO-O9gtbQLir6pZb37okiXOZ82oRECB6z3UjIBoLQ=s176-c-k-c0x00ffffff-no-rj",
+      "subscribe": "https://www.youtube.com/@flyo405?sub_confirmation=1"
+    }
+  ],
+  "portfolio": {
+    "featuredId": "-n-2UwPotGo",
+    "order": [
+      "-n-2UwPotGo",
+      "uk-TQ99mnN0",
+      "rPiNTKJjPWI",
+      "iC5Bw-xXhH4",
+      "EaF1SGcmKLQ",
+      "UH5pv1ikBws"
+    ],
+    "authorOrder": [
+      "UCWphjEePrzIrRA5mwcOt_4Q",
+      "UCXv94uZYi_IOUE7K5KblfgQ"
+    ],
+    "authors": {
+      "UCXv94uZYi_IOUE7K5KblfgQ": {
+        "name": "zuhn",
+        "avatar": "https://yt3.ggpht.com/O8HKeVeu07arooNigrj0fpJgpZFe8ytVFPyCWe52LbbvF0MILDqoXMlw-q3jSYk8lk5zB_fMKg=s176-c-k-c0x00ffffff-no-rj"
+      },
+      "UCWphjEePrzIrRA5mwcOt_4Q": {
+        "name": "Grim",
+        "avatar": "https://yt3.ggpht.com/ytc/AIdro_lyrb4bvygkNxhFRQrUokVqd2UJZq6sG0iVE1902uiJHSY=s176-c-k-c0x00ffffff-no-rj"
+      }
+    },
+    "clients": [
+      {
+        "name": "Aveo",
+        "url": "https://www.youtube.com/@aveocsgo",
+        "handle": "@aveocsgo",
+        "subscribers": 339000,
+        "avatar": "https://yt3.ggpht.com/uvL6iKCcWPVYsueaLGcKFWoP66AzkXCTHmF9iRSM2Dg20XKJ11szDlH2JFZgQyypani5_As7bQ=s176-c-k-c0x00ffffff-no-rj"
+      },
+      {
+        "name": "MADE IN CSGO",
+        "url": "https://www.youtube.com/@madeincs",
+        "handle": "@madeincs",
+        "subscribers": 70800,
+        "avatar": "https://yt3.ggpht.com/Rq7CT3tHaZFfWY_vtGp_XRb8Vd3nT-pQdpC2JA4fz7Ja4Yt9KiCZ6yMni1-T7-t1rCgOXVzoqw=s176-c-k-c0x00ffffff-no-rj"
+      },
+      {
+        "name": "Logan Fletcher",
+        "url": "https://www.youtube.com/@loganfletcher",
+        "handle": "@loganfletcher",
+        "subscribers": 157000,
+        "avatar": "https://yt3.ggpht.com/g7FDxnZ20wIZYIqqQd6BvNINvQMVf_0IMEqfwh5qEC74i8-6pWzJ_Y_y87Jds61tCwHSFSgq3A=s176-c-k-c0x00ffffff-no-rj"
+      }
+    ]
+  },
+  "socials": [
+    "https://www.youtube.com/@flyocs",
+    "https://www.youtube.com/@flyo405",
+    "https://t.me/flyoff405",
+    "https://discord.gg/qmKau3uxWn",
+    "https://www.twitch.tv/flyo405",
+    "https://github.com/Flyo405",
+    "https://www.tiktok.com/@flyocs",
+    "https://x.com/Flyo_cs"
+  ]
+}

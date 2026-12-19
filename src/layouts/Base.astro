@@ -1,0 +1,157 @@
+---
+import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '@fontsource/barlow-condensed/latin-ext-800-italic.css';
+import '@fontsource/fira-sans-extra-condensed/cyrillic-800-italic.css';
+import '@fontsource/fira-sans-extra-condensed/cyrillic-ext-800-italic.css';
+import '@fontsource/press-start-2p/latin-400.css';
+import '@fontsource/press-start-2p/cyrillic-400.css';
+import '@fontsource-variable/inter';
+import '@fontsource/caveat/latin-700.css';
+import '@fontsource/caveat/cyrillic-700.css';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PlayerModal from '../components/PlayerModal.astro';
+import SearchOverlay from '../components/SearchOverlay.astro';
+import GameConsole from '../components/GameConsole.astro';
+import Intro from '../components/Intro.astro';
+import { t as tr, UI, path, asset, BASE } from '../i18n/strings.js';
+import { site } from '../lib/catalog.js';
+
+interface Props { lang: 'ru' | 'en'; page: 'home' | 'videos' | 'portfolio' | 'socials' | 'faq' | '404'; slug?: string; intro?: boolean }
+const { lang, page, slug = '', intro = true } = Astro.props;
+const t = tr(lang);
+const metaKey = page === '404' ? 'home' : page;
+const title = page === '404' ? t('404.title') + ' - flyo' : t(`meta.${metaKey}.title`);
+const desc = t(`meta.${metaKey}.desc`);
+const origin = new URL(BASE, Astro.site ?? 'https://flyo405.com').href; // ends with '/'
+const ruUrl = `${origin}${slug}`;
+const enUrl = `${origin}en/${slug}`;
+const canonical = lang === 'en' ? enUrl : ruUrl;
+const ogImage = `https://i.ytimg.com/vi/${site.heroId}/maxresdefault.jpg`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101010" />
+    <link rel="icon" href={asset('favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={asset('favicon-48.png')} sizes="48x48" type="image/png" />
+    <link rel="icon" href={asset('favicon-96.png')} sizes="96x96" type="image/png" />
+    <link rel="icon" href={asset('favicon-120.png')} sizes="120x120" type="image/png" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+    <link rel="manifest" href={asset('site.webmanifest')} />
+    <link rel="preconnect" href="https://i.ytimg.com" />
+    {page !== '404' && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="ru" href={ruUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={ruUrl} />
+      </>
+    )}
+    {page === '404' && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="flyo" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ru_RU'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Thumbnail without a WebP version -> same frame as JPEG; broken avatar -> initial letter.
+      document.addEventListener('error', function (e) {
+        var img = e.target;
+        if (!(img instanceof HTMLImageElement)) return;
+        if (img.currentSrc.indexOf('/vi_webp/') !== -1 || img.src.indexOf('/vi_webp/') !== -1) {
+          var jpg = function (u) { return u.replace(/\/vi_webp\//g, '/vi/').replace(/\.webp/g, '.jpg'); };
+          if (img.srcset) img.srcset = jpg(img.srcset);
+          img.src = jpg(img.src);
+          return;
+        }
+        if (!img.classList.contains('avatar')) return;
+        var s = document.createElement('span');
+        s.setAttribute('aria-hidden', 'true');
+        s.className = img.className + ' avatar-fallback';
+        s.textContent = img.dataset.initial || '';
+        img.replaceWith(s);
+      }, true);
+    </script>
+    {page !== '404' && (
+      <script is:inline>
+        // Remembered language: send first-time visitors from outside to their language.
+        (function () {
+          try {
+            var pref = localStorage.getItem('lang');
+            if (!pref || pref === document.documentElement.lang) return;
+            if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+            var alt = document.querySelector('link[rel="alternate"][hreflang="' + pref + '"]');
+            if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+          } catch (e) {}
+        })();
+      </script>
+    )}
+    {intro && (
+      <script is:inline>
+        (function () {
+          try {
+            if (sessionStorage.getItem('flyo-intro')) return;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]v=/.test(location.search)) return;
+            var d = document.documentElement;
+            d.classList.add('intro', 'intro-run');
+            setTimeout(function () { d.classList.remove('intro'); }, 5000);
+          } catch (e) {}
+        })();
+      </script>
+    )}
+  </head>
+  <body data-page={page}>
+    <!-- shared SVG paint: marker roughness + logo gradient -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="t" />
+          <feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" />
+        </filter>
+        <linearGradient id="logo-grad" x1="0" x2="1">
+          <stop offset="0" stop-color="#9566db" />
+          <stop offset="1" stop-color="#f044a1" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    {intro && <Intro />}
+    <a class="skip-link" href="#content">{t('nav.skip')}</a>
+    <Header lang={lang} page={page} slug={slug} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer lang={lang} slug={slug} />
+
+    <PlayerModal lang={lang} />
+    <SearchOverlay lang={lang} />
+    <GameConsole lang={lang} />
+
+    <script type="application/json" id="ui-strings" set:html={JSON.stringify(UI[lang])} />
+    <script>
+      import '../scripts/core.js';
+      import '../scripts/cards.js';
+      import '../scripts/player.js';
+      import '../scripts/search.js';
+    </script>
+  </body>
+</html>

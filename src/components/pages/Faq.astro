@@ -1,0 +1,172 @@
+---
+// Technical spec sheet from an old computer magazine. Every value is from i18n/faq data (verbatim).
+import TornPaper from '../deco/TornPaper.astro';
+import Scribble from '../deco/Scribble.astro';
+import Pixel from '../deco/Pixel.astro';
+import RetroWindow from '../deco/RetroWindow.astro';
+import { software, pc, settings } from '../../data/faq.js';
+import { t as tr } from '../../i18n/strings.js';
+
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+const badgeTone = ['pink', 'purple', 'blue', 'ink'];
+const pcIcon: Record<string, string> = { cpu: 'cpu', ram: 'ram', gpu: 'gpu', mouse: 'mouse', keyboard: 'keyboard', headphones: 'headphones' };
+---
+<section class="fq wrap" aria-labelledby="faq-title">
+  <header class="fq__head">
+    <h1 id="faq-title" class="page-title display">{t('faq.title')}<Scribble name="chevrons" class="chev" /></h1>
+    <p class="fq__sub hand">{t('deco.specSheet')} <span class="pixel">rev. {new Date().getFullYear()}</span></p>
+  </header>
+
+  <div class="fq__layout">
+    <!-- 01 software: printed software labels -->
+    <section class="fq__sec fq__sw" aria-labelledby="faq-1">
+      <h2 id="faq-1" class="fq__h display"><span class="fq__n pixel">01</span>{t('faq.software')}</h2>
+      <ul class="sw" data-reveal-group="up">
+        {software.map((s, i) => (
+          <li class="sw__item" style={`--r:${[-2, 1.5, -1, 2][i]}deg`}>
+            <div class="sw__label paper">
+              <span class={`sw__badge sw__badge--${badgeTone[i]}`} aria-hidden="true">{s.badge}</span>
+              <div class="sw__text">
+                <p class="sw__name">{s.name}</p>
+                <p class="sw__desc">{s[lang]}</p>
+              </div>
+              <span class="sw__bar" aria-hidden="true"></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 02 hardware: equipment list on newspaper stock -->
+    <section class="fq__sec fq__hw" aria-labelledby="faq-2">
+      <TornPaper seed="faq-hw" variant="news" depth={12} rotate={0.8} innerClass="hw__in">
+        <h2 id="faq-2" class="fq__h fq__h--ink display"><span class="fq__n pixel">02</span>{t('faq.pc')}</h2>
+        <dl class="hw">
+          {pc.map((p) => (
+            <div class="hw__row">
+              <span class="hw__icon" aria-hidden="true"><Pixel name={pcIcon[p.key]} scale={3} /></span>
+              <dt class="pixel">{p[lang]}</dt>
+              <span class="hw__dots" aria-hidden="true"></span>
+              <dd>{p.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Scribble name="star-outline" class="hw__star" />
+      </TornPaper>
+    </section>
+
+    <!-- 03 settings: config panel (read-only values) -->
+    <section class="fq__sec fq__st" aria-labelledby="faq-3">
+      <h2 id="faq-3" class="fq__h display"><span class="fq__n pixel">03</span>{t('faq.settings')}</h2>
+      <RetroWindow title={t('deco.config')} bar="pink" class="cfg">
+        <dl class="cfg__list">
+          {settings.map((s) => (
+            <div class="cfg__row">
+              <dt>{s[lang]}</dt>
+              <dd class="cfg__val mono">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </RetroWindow>
+      <div class="fq__px" aria-hidden="true">
+        <Pixel name="mouse" scale={6} />
+        <span class="hand">{settings.map((s) => s.value).join(' / ')}</span>
+      </div>
+    </section>
+  </div>
+</section>
+
+<style>
+  .fq { padding-top: clamp(36px, 5vw, 64px); }
+  .fq__head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 30px; margin-bottom: 48px; }
+  .fq__sub { display: flex; align-items: baseline; gap: 12px; font-size: 32px; color: var(--paper-dirty); transform: rotate(-3deg); margin-bottom: 10px; }
+  .fq__sub .pixel { font-size: 8px; color: var(--grey); }
+
+  .fq__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'sw hw' 'st hw';
+    gap: 56px 60px;
+    align-items: start;
+  }
+  .fq__sw { grid-area: sw; }
+  .fq__hw { grid-area: hw; }
+  .fq__st { grid-area: st; }
+  .fq__h { display: flex; align-items: center; gap: 14px; font-size: clamp(34px, 3.4vw, 48px); margin-bottom: 26px; text-shadow: 3px 3px 0 var(--ink); }
+  .fq__h--ink { color: var(--ink); text-shadow: 3px 3px 0 rgb(240 68 161 / 0.35); }
+  .fq__n { display: grid; place-items: center; width: 36px; height: 36px; background: var(--pink); color: var(--ink); font-size: 10px; font-style: normal; text-shadow: none; transform: rotate(-6deg); flex: none; }
+
+  .sw { display: grid; gap: 18px; }
+  .sw__item { transform: rotate(var(--r)); }
+  .sw__label { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; box-shadow: 4px 5px 0 rgb(0 0 0 / 0.55); }
+  .sw__label::before {
+    /* die-cut corner */
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    background: var(--void);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+  }
+  .sw__badge {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    flex: none;
+    border: 2px solid var(--ink);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-style: italic;
+    font-size: 28px;
+  }
+  .sw__badge--pink { background: var(--pink); }
+  .sw__badge--purple { background: var(--purple); }
+  .sw__badge--blue { background: var(--blue); }
+  .sw__badge--ink { background: var(--ink); color: var(--white); }
+  .sw__name { font-family: var(--f-display); font-weight: 800; font-style: italic; font-size: 24px; line-height: 1; }
+  .sw__desc { margin-top: 4px; font-size: 14px; color: #3d3939; }
+  .sw__bar { position: absolute; right: 16px; bottom: 10px; width: 46px; height: 14px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px); opacity: 0.6; }
+
+  .fq__hw :global(.hw__in) { padding: clamp(28px, 4vw, 48px); }
+  .hw { display: grid; gap: 4px; }
+  .hw__row { display: grid; grid-template-columns: 54px auto 1fr auto; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgb(8 8 8 / 0.25); }
+  .hw__row:last-child { border-bottom: 0; }
+  .hw__icon { display: grid; place-items: center; width: 48px; height: 44px; background: #fff; border: 1px solid var(--ink); }
+  .hw dt { font-size: 9px; color: var(--ink); }
+  .hw__dots { height: 2px; background: radial-gradient(circle, rgb(8 8 8 / 0.5) 1px, transparent 1.3px) 0 0 / 6px 2px repeat-x; }
+  .hw dd { font-family: var(--f-display); font-weight: 800; font-style: italic; font-size: clamp(20px, 2vw, 28px); text-align: right; }
+  .fq__hw :global(.hw__star) { position: absolute; right: 22px; top: 18px; width: 54px; color: var(--pink); transform: rotate(12deg); }
+
+  :global(.cfg) { transform: rotate(-1deg); }
+  .cfg__list { display: grid; gap: 10px; }
+  .cfg__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+  .cfg__row dt { font-weight: 650; }
+  .cfg__val {
+    min-width: 110px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid var(--ink);
+    box-shadow: inset 1px 1px 0 var(--os-lo);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .cfg__line { margin-top: 12px; font-size: 12px; color: #6b6565; }
+  .fq__px { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding-left: 10px; }
+  .fq__px .hand { font-size: 38px; color: var(--pink); transform: rotate(-6deg); }
+
+  @media (max-width: 1000px) {
+    .fq__layout { grid-template-columns: 1fr; grid-template-areas: 'sw' 'hw' 'st'; }
+  }
+  @media (max-width: 600px) {
+    .hw__row { grid-template-columns: 48px 1fr; gap: 6px 12px; }
+    .hw__icon { grid-row: span 2; }
+    .hw__dots { display: none; }
+    .hw dd { text-align: left; }
+  }
+</style>

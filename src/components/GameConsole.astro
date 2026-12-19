@@ -1,0 +1,63 @@
+---
+// Developer console (toggle with ~). Same commands as the live site; texts in i18n/console.json.
+import { t as tr, path } from '../i18n/strings.js';
+import consoleText from '../i18n/console.json';
+import { site, channelBy } from '../lib/catalog.js';
+import { compact, plural } from '../lib/format.js';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const t = tr(lang);
+const subWord = (n: number) => {
+  const s = compact(n, lang);
+  const k = plural(lang, n, s !== String(n));
+  return lang === 'ru' ? `${s} ${{ one: 'подписчик', few: 'подписчика', many: 'подписчиков', other: 'подписчика' }[k]}` : `${s} ${k === 'one' ? 'subscriber' : 'subscribers'}`;
+};
+const config = {
+  lang,
+  links: {
+    videos: path(lang, 'videos/'), portfolio: path(lang, 'portfolio/'), socials: path(lang, 'socials/'), faq: path(lang, 'faq/'),
+    edits: path(lang, 'videos/?cat=edits'), home: path(lang), langRu: path('ru'), langEn: path('en'), contact: site.contact, twitch: site.links.twitch,
+  },
+  version: site.sourceVersion,
+  latest: site.heroId,
+  subs: site.channels.map((c) => `${c.handle}: ${subWord(c.subscribers)}`),
+  text: consoleText[lang],
+};
+---
+<div class="cs" data-console hidden role="dialog" aria-label={t('console.title')}>
+  <div class="cs__bar">
+    <span class="pixel">{t('console.title')}</span>
+    <span class="pixel cs__hint">~ / Esc</span>
+  </div>
+  <div class="cs__log" data-console-log aria-live="polite"></div>
+  <form class="cs__form" data-console-form>
+    <span aria-hidden="true">&gt;</span>
+    <input data-console-input aria-label={t('console.input')} autocomplete="off" autocapitalize="off" spellcheck="false" />
+  </form>
+</div>
+<script type="application/json" id="console-config" set:html={JSON.stringify(config)} />
+<script>import '../scripts/console.js';</script>
+<style>
+  .cs {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 150;
+    height: min(46vh, 380px);
+    display: flex;
+    flex-direction: column;
+    background: rgb(20 19 19 / 0.97);
+    border-bottom: 2px solid var(--pink);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+    font: 13px/1.45 var(--f-mono);
+    transform: translateY(-100%);
+    transition: transform 0.22s var(--ease-out);
+  }
+  .cs:global(.is-open) { transform: none; }
+  .cs__bar { display: flex; justify-content: space-between; padding: 8px 12px; background: #2a2828; font-size: 8px; color: var(--paper); }
+  .cs__hint { color: var(--grey); }
+  .cs__log { flex: 1; overflow: auto; padding: 10px 12px; white-space: pre-wrap; color: #d8d4d0; }
+  .cs__log :global(.cmd) { color: var(--white); }
+  .cs__log :global(.err) { color: var(--pink); }
+  .cs__form { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid #3a3838; color: var(--pink); }
+  .cs__form input { flex: 1; height: 30px; background: transparent; border: 0; outline: 0; color: var(--white); font: inherit; }
+</style>

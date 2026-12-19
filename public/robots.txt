@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /video-index.json
+
+Sitemap: https://flyo405.com/sitemap.xml
